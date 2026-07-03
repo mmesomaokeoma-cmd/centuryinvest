@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Security – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html" class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link"><span class="icon">📋</span> Transactions</a>
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html" class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html" class="sidebar-link"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link active"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar">JS</div><div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div></a></div>
+  </aside>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><h1 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">Security Settings</h1></div>
+      <div class="topbar-actions"><a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a><a href="notifications.html" class="topbar-icon-btn">🔔<span class="notif-dot"></span></a><a href="profile.html" class="topbar-icon-btn">👤</a></div>
+    </div>
+    <div class="dash-content">
+<div style="margin-bottom:var(--sp-6)"><h1 class="dash-page-title">Security Settings</h1><p class="dash-page-sub">Protect your account with these security options</p></div>
+<div style="display:flex;flex-direction:column;gap:var(--sp-4)">
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Two-Factor Authentication (2FA)</div><div class="chart-card-sub">Strongly recommended for all accounts</div></div><span class="badge badge-red">Disabled</span></div>
+    <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:var(--sp-4) 0">Add an extra layer of security. Every login will require your password and a 6-digit code from your authenticator app.</p>
+    <button class="btn btn-primary">Enable 2FA →</button>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Change Password</div><div class="chart-card-sub">Last changed: Never</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-4);margin-top:var(--sp-4);max-width:400px">
+      <div class="form-group"><label class="form-label">Current Password</label><input class="form-input" type="password" placeholder="Enter current password"/></div>
+      <div class="form-group"><label class="form-label">New Password</label><input class="form-input" type="password" placeholder="Min 8 characters"/></div>
+      <div class="form-group"><label class="form-label">Confirm New Password</label><input class="form-input" type="password" placeholder="Repeat new password"/></div>
+      <button class="btn btn-outline">Update Password</button>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Notification Preferences</div></div></div>
+    <div style="margin-top:var(--sp-4)">
+      <div class="toggle-wrap"><div class="toggle-info"><h5>Login Alerts</h5><p>Email notification on every new login</p></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+      <div class="toggle-wrap"><div class="toggle-info"><h5>Deposit Notifications</h5><p>Email when deposit is confirmed</p></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+      <div class="toggle-wrap"><div class="toggle-info"><h5>Withdrawal Notifications</h5><p>Email when withdrawal is processed</p></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+      <div class="toggle-wrap"><div class="toggle-info"><h5>Daily Profit Summary</h5><p>Daily email summarising earnings</p></div><label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label></div>
+      <div class="toggle-wrap"><div class="toggle-info"><h5>Referral Earnings</h5><p>Notify when referral commission received</p></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Active Sessions</div><div class="chart-card-sub">Devices currently logged in</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-4)">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><span style="font-size:24px">💻</span><div><div style="font-size:var(--text-sm);font-weight:600">Chrome · Windows 11</div><div style="font-size:var(--text-xs);color:var(--text-muted)">London, UK · Current session</div></div></div><span class="badge badge-green">● Active</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><span style="font-size:24px">📱</span><div><div style="font-size:var(--text-sm);font-weight:600">Safari · iPhone 15</div><div style="font-size:var(--text-xs);color:var(--text-muted)">London, UK · 2 days ago</div></div></div><button class="btn btn-outline btn-sm" style="color:var(--error-500);border-color:var(--error-500)">Revoke</button></div>
+    </div>
+  </div>
+</div></div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body></html>

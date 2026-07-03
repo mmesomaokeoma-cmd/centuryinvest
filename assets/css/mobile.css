@@ -1,0 +1,1146 @@
+/* ============================================================
+   CENTURYINVEST – COMPREHENSIVE RESPONSIVE STYLES
+   Mobile-first progressive enhancement
+   
+   Breakpoint contract (matches README spec):
+     xs      320px–479px   (small phones)
+     sm      480px–767px   (large phones)
+     md      768px–1023px  (tablets)
+     lg      1024px–1439px (laptops)
+     xl      1440px+       (desktops / widescreen)
+
+   Load AFTER all other CSS files so overrides apply cleanly.
+   ============================================================ */
+
+/* ─────────────────────────────────────────
+   GLOBAL BASE: prevent horizontal overflow
+   ───────────────────────────────────────── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0; /* Critical: allows flex/grid children to shrink below content size */
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+
+/* All grid cells get overflow protection */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY: gradient-text clipping fix
+   (padding + display:inline-block gives
+   background-clip space for descenders)
+   ───────────────────────────────────────── */
+.text-gradient-blue,
+.text-gradient-gold {
+  display: inline-block;
+  padding-bottom: 0.1em;
+  line-height: 1.15;
+}
+
+/* Ensure heading containers never clip */
+.hero-headline,
+.section-title,
+.auth-title,
+.dash-page-title,
+.plan-name,
+.feature-title {
+  overflow: visible;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* KPI numbers need breathing room for Syne display font */
+.kpi-value,
+.stat-value,
+.dp-balance,
+.calc-result-value,
+.plan-roi-value,
+.auth-stat-value {
+  line-height: 1.1;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+/* Tables: always allow horizontal scroll rather than break layout */
+.data-table-wrap,
+[style*="overflow-x:auto"],
+[style*="overflow-x: auto"] {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─────────────────────────────────────────
+   SIDEBAR TOGGLE BUTTON:
+   Hide ☰ on desktop (≥1024px) — sidebar is
+   always visible there.  Show on mobile/tablet.
+   ───────────────────────────────────────── */
+[data-sidebar-toggle] {
+  display: none; /* hidden by default (desktop) */
+}
+
+/* ─────────────────────────────────────────
+   SIDEBAR OVERLAY (mobile dark backdrop)
+   ───────────────────────────────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 11, 24, 0.65);
+  z-index: calc(var(--z-sticky) - 1);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+}
+
+
+/* ══════════════════════════════════════════
+   LAPTOP  lg: 1024px – 1439px
+   Full desktop layout, sidebar pinned
+   ══════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  /* Sidebar always visible — lock it in place */
+  .sidebar {
+    transform: none !important;
+    position: fixed;
+    width: 260px;
+  }
+
+  .dash-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .dash-main {
+    margin-left: 260px;
+  }
+
+  /* Overlay never shown on desktop */
+  .sidebar-overlay { display: none !important; }
+
+  /* KPI grid: 4 columns on laptop+ */
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 3-card KPI variant (deposits/withdrawals pages): stays 3-col on laptop+ */
+  .kpi-grid--3col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Admin KPI: 6 col on wide screens */
+  .admin-kpi-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* Wide desktop tweaks */
+@media (min-width: 1440px) {
+  .container { max-width: 1360px; }
+  .hero-headline { font-size: 76px; }
+  .section-title { font-size: 52px; }
+}
+
+@media (min-width: 1920px) {
+  .container { max-width: 1600px; }
+}
+
+
+/* ══════════════════════════════════════════
+   TABLET  md: 768px – 1023px
+   Sidebar becomes off-canvas drawer.
+   Dashboard/admin rules kept separate from
+   public-page rules for cascade clarity.
+   ══════════════════════════════════════════ */
+
+/* ── DASHBOARD / ADMIN: Tablet layout ── */
+@media (max-width: 1023px) {
+
+  /* Show the hamburger toggle */
+  [data-sidebar-toggle] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Sidebar: collapse to off-canvas drawer */
+  .dash-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 260px;
+    z-index: calc(var(--z-sticky) + 1);
+    box-shadow: none;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: 8px 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  /* FIXED: overlay only shown when sidebar has .open class applied by JS */
+  .sidebar.open ~ .sidebar-overlay {
+    display: block;
+  }
+
+  .dash-main {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* KPI: 2-column grid on tablet */
+  .kpi-grid,
+  .kpi-grid--3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Charts: stack on tablet */
+  .chart-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Admin charts: 2-col on tablet */
+  .admin-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Admin KPI: 3-col on tablet */
+  .admin-kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Topbar search: flexible, no forced min-width */
+  .topbar-search {
+    min-width: 0;
+    flex: 1;
+    max-width: 280px;
+  }
+
+  /* Settings, CMS: stack on tablet */
+  .settings-grid { grid-template-columns: 1fr; }
+  .cms-layout    { grid-template-columns: 1fr; }
+
+  /* Deposit / withdrawal / KYC form grids: stack */
+  .deposit-form-grid,
+  .wd-grid,
+  .kyc-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Profile layout: stack */
+  .profile-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── PUBLIC PAGES: Tablet layout ── */
+@media (max-width: 1023px) {
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    text-align: center;
+  }
+
+  .hero-trust   { justify-content: center; }
+  .hero-actions { justify-content: center; }
+
+  .dashboard-preview {
+    transform: none;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .plans-grid        { grid-template-columns: 1fr 1fr; }
+  .stats-grid        { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .stat-item::after  { display: none; }
+  .features-grid     { grid-template-columns: 1fr 1fr; }
+  .testimonials-track{ grid-template-columns: 1fr 1fr; }
+  .calc-body         { grid-template-columns: 1fr; }
+  .auth-layout       { grid-template-columns: 1fr; }
+  .auth-visual       { display: none; }
+  .footer-grid       { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-brand      { grid-column: 1 / -1; }
+}
+
+
+/* ══════════════════════════════════════════
+   MOBILE  sm: 480px – 767px
+   ══════════════════════════════════════════ */
+@media (max-width: 767px) {
+
+  /* ── Typography scale-down ── */
+  .hero-headline {
+    font-size: clamp(28px, 8vw, 44px);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .section-title {
+    font-size: clamp(24px, 7vw, 36px);
+    letter-spacing: -0.015em;
+  }
+
+  .auth-title {
+    font-size: 28px;
+  }
+
+  .dash-page-title {
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-value {
+    font-size: 32px;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+  }
+
+  .plan-roi-value {
+    font-size: 40px;
+  }
+
+  /* ── Dashboard topbar ── */
+  .dash-topbar {
+    padding: 0 16px;
+    height: auto;
+    min-height: 60px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  /* Hide search bar on small screens — accessible via icon */
+  .topbar-search {
+    display: none;
+  }
+
+  .topbar-search.visible {
+    display: flex;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    margin: 8px 16px;
+    z-index: 200;
+  }
+
+  /* Dashboard content padding */
+  .dash-content {
+    padding: 16px;
+  }
+
+  /* ── KPI: 2-col on mobile phones ── */
+  .kpi-grid,
+  .kpi-grid--3col {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .kpi-card {
+    padding: 16px;
+  }
+
+  .kpi-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* ── Charts ── */
+  .chart-card {
+    padding: 16px;
+  }
+
+  .chart-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .chart-legend {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ── Tables ── */
+  .data-table th,
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  /* Stack action buttons in table header */
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding-top: 90px;
+    padding-bottom: 48px;
+    min-height: auto;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .hero-trust {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .float-card {
+    display: none;
+  }
+
+  /* ── Stats bar ── */
+  .stats-bar {
+    padding-block: 32px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── Plans ── */
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .plan-card {
+    padding: 24px;
+  }
+
+  /* ── Calculator ── */
+  .calc-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .calc-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  /* ── Features ── */
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .feature-card {
+    padding: 24px;
+  }
+
+  /* ── Testimonials ── */
+  .testimonials-track {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* ── FAQ ── */
+  .faq-trigger {
+    font-size: 14px;
+    padding: 20px 0;
+  }
+
+  /* ── CTA banner ── */
+  .cta-banner {
+    padding: 48px 24px;
+    border-radius: 16px;
+  }
+
+  .cta-banner h2 {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+
+  /* ── Markets table: hide less important columns ── */
+  .markets-table th:nth-child(4),
+  .markets-table td:nth-child(4),
+  .markets-table th:nth-child(5),
+  .markets-table td:nth-child(5) {
+    display: none;
+  }
+
+  /* ── Footer ── */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .footer-legal {
+    justify-content: center;
+  }
+
+  /* ── Navbar ── */
+  .navbar-inner {
+    height: 60px;
+  }
+
+  /* ── Auth pages ── */
+  .auth-panel {
+    padding: 24px 20px;
+  }
+
+  .auth-form-wrap {
+    padding-block: 24px;
+  }
+
+  .auth-title {
+    font-size: 26px;
+  }
+
+  .social-login {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* ── Deposit/withdrawal method grid ── */
+  .method-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── Sidebar nav on mobile ── */
+  .sidebar {
+    width: min(280px, 85vw);
+  }
+
+  /* ── Admin filter bar: wrap ── */
+  .filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-select {
+    font-size: 12px;
+    padding: 7px 28px 7px 10px;
+  }
+
+  /* Admin KPI: 2 col on mobile */
+  .admin-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Admin charts: single col */
+  .admin-charts {
+    grid-template-columns: 1fr;
+  }
+
+  /* Report grid */
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Settings */
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* CMS */
+  .cms-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Modal */
+  .modal {
+    margin: 16px;
+    max-height: calc(100vh - 32px);
+  }
+
+  /* Referral link box */
+  .referral-link-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .referral-link-box .ref-link {
+    font-size: 12px;
+  }
+
+  /* KYC steps */
+  .kyc-step {
+    padding: 12px 16px;
+  }
+
+  /* Plans comparison four-grid → stack */
+  .plans-four-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ══════════════════════════════════════════
+   SMALL PHONE  xs: 320px – 479px
+   ══════════════════════════════════════════ */
+@media (max-width: 479px) {
+
+  /* Typography minimum sizes */
+  .hero-headline {
+    font-size: clamp(24px, 8vw, 32px);
+    letter-spacing: -0.015em;
+  }
+
+  .section-title {
+    font-size: clamp(20px, 7vw, 28px);
+  }
+
+  .stat-value { font-size: 26px; }
+  .plan-roi-value { font-size: 36px; }
+  .kpi-value { font-size: 22px; }
+  .auth-title { font-size: 24px; }
+
+  /* Container: tighter on small screens */
+  .container {
+    padding-inline: 14px;
+  }
+
+  /* Section padding */
+  .section { padding-block: 48px; }
+  .section-sm { padding-block: 32px; }
+
+  /* Stats: single column */
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .stat-item:last-child { border-bottom: none; }
+
+  /* KPI: 1 col on very small screens */
+  .kpi-grid,
+  .kpi-grid--3col {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* OTP inputs: fit on 320px screen */
+  .otp-inputs {
+    gap: 6px;
+  }
+
+  .otp-input {
+    width: 38px;
+    height: 46px;
+    font-size: 18px;
+  }
+
+  /* Plan card: tighter */
+  .plan-card {
+    padding: 20px 16px;
+  }
+
+  /* Dashboard topbar: minimal */
+  .dash-topbar {
+    padding: 0 12px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .topbar-icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  /* Feature card */
+  .feature-card {
+    padding: 20px;
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* CTA banner */
+  .cta-banner {
+    padding: 36px 16px;
+  }
+
+  /* Calculator result value */
+  .calc-result-value {
+    font-size: 36px;
+  }
+
+  /* Auth form */
+  .auth-panel {
+    padding: 20px 16px;
+  }
+
+  /* Method cards: 1 col on tiny screens */
+  .method-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar: narrower on tiny screens */
+  .sidebar {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  /* Tables: very compact */
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  /* Button sizes */
+  .btn-lg {
+    padding: 13px 24px;
+    font-size: 14px;
+  }
+
+  /* Badge/pill font size */
+  .status-pill,
+  .badge {
+    font-size: 10px;
+  }
+
+  /* Footer */
+  .footer-socials {
+    flex-wrap: wrap;
+  }
+
+  /* Hero trust avatars */
+  .trust-avatars .trust-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+}
+
+
+/* ══════════════════════════════════════════
+   DESKTOP LARGE  xl: 1440px+
+   Enhanced spacious layout
+   ══════════════════════════════════════════ */
+@media (min-width: 1440px) {
+  .plans-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .testimonials-track {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .admin-kpi-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .admin-charts {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+
+/* ══════════════════════════════════════════
+   SPECIFIC COMPONENT OVERRIDES
+   (applied across all breakpoints)
+   ══════════════════════════════════════════ */
+
+/* Ticker: prevent text from clipping */
+.ticker-bar {
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+.ticker-item {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Navbar: never allow overflow */
+.navbar {
+  overflow: visible;
+}
+
+.navbar-inner {
+  flex-wrap: nowrap;
+  min-height: 72px;
+}
+
+/* Logo text: never wrap */
+.logo-text {
+  white-space: nowrap;
+}
+
+/* Mobile nav: full-height overlay */
+.mobile-nav {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport height for iOS */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Section headings: prevent orphan words */
+.section-title,
+.hero-headline {
+  text-wrap: balance;
+  -webkit-text-wrap: balance;
+}
+
+/* Tables: always scrollable */
+.table-card > [style*="overflow-x"] {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Data table minimum widths — don't shrink columns to zero */
+.data-table {
+  min-width: 540px;
+}
+
+.markets-table {
+  min-width: 420px;
+}
+
+/* Wrap table parent so it doesn't break page layout */
+.data-table,
+.markets-table {
+  display: table;
+  table-layout: auto;
+}
+
+.table-card > div,
+.card > [style*="overflow"] {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Plans compare table */
+.compare-table {
+  min-width: 560px;
+}
+
+/* Sidebar links: prevent text overflow */
+.sidebar-link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Plan cards: full-width button */
+.plan-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ─────────────────────────────────────────
+   MOBILE NAV TRANSITION
+   Ensure open/close never flickers
+   ───────────────────────────────────────── */
+.mobile-nav {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* ─────────────────────────────────────────
+   TOUCH: increase tap targets
+   ───────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .btn {
+    min-height: 44px;
+  }
+
+  .nav-link,
+  .mobile-nav-link,
+  .sidebar-link,
+  .footer-link,
+  .faq-trigger,
+  .social-link,
+  .topbar-icon-btn {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .social-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-input,
+  .filter-select {
+    min-height: 44px;
+    font-size: 16px; /* Prevent iOS zoom on focus */
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ─────────────────────────────────────────
+   REDUCED MOTION
+   ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-inner { animation: none; }
+  .float-card   { animation: none; }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   PRINT: strip layout chrome
+   ───────────────────────────────────────── */
+@media print {
+  .ticker-bar,
+  .navbar,
+  .mobile-nav,
+  .sidebar,
+  .dash-topbar,
+  .footer {
+    display: none !important;
+  }
+
+  .dash-main,
+  .dash-layout {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
+
+/* ─────────────────────────────────────────
+   DASHBOARD / ADMIN INLINE GRID OVERRIDES
+   Responsive treatment for grids set via
+   inline style="" attributes in HTML.
+   ───────────────────────────────────────── */
+
+/* deposits/wd/kyc form grids: enforced at tablet via mobile.css (above)
+   Profile layout: enforced at tablet via mobile.css (above)
+   share-btns / tier-grid: enforced via referrals.html inline <style> block */
+
+/* Modal: safe margins on small screens */
+@media (max-width: 767px) {
+  .modal {
+    max-width: calc(100vw - 32px);
+    margin: 16px auto;
+  }
+
+  /* Admin KYC modal 2-col detail → single col */
+  .modal-body [style*="grid-template-columns: 1fr 1fr"],
+  .modal-body [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Admin users modal detail grid */
+  .modal-body > div[style*="display:grid"],
+  .modal-body > div[style*="display: grid"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─────────────────────────────────────────
+   NAV: ensure logo never wraps or overflows
+   ───────────────────────────────────────── */
+.nav-logo {
+  flex-shrink: 0;
+  max-width: calc(100% - 130px);
+}
+
+@media (max-width: 479px) {
+  .logo-text { font-size: 15px; }
+  .logo-mark { width: 30px; height: 30px; }
+}
+
+/* ─────────────────────────────────────────
+   TOPBAR: keep deposit button but reduce
+   on very small screens
+   ───────────────────────────────────────── */
+@media (max-width: 479px) {
+  .dash-topbar .btn-primary {
+    display: none; /* overflow-critical: use sidebar deposit link */
+  }
+}
+
+/* ─────────────────────────────────────────
+   HOMEPAGE: dashboard preview on tablet
+   ───────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+  }
+  .dashboard-preview {
+    max-width: min(480px, 100%);
+  }
+  .dp-chart-line {
+    width: 100%;
+  }
+}
+
+/* ─────────────────────────────────────────
+   HOMEPAGE: hero section vertical centering
+   on stacked (single-col) layout
+   ───────────────────────────────────────── */
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    min-height: auto;
+    align-items: flex-start;
+  }
+}
+
+/* ─────────────────────────────────────────
+   AUTH PAGES: visual stat grid on laptop
+   ───────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .auth-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────
+   MOBILE NAV: safe area insets for iOS
+   ───────────────────────────────────────── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .mobile-nav {
+    padding-bottom: calc(var(--sp-6) + env(safe-area-inset-bottom));
+  }
+  .sidebar-footer {
+    padding-bottom: calc(var(--sp-4) + env(safe-area-inset-bottom));
+  }
+}
+
+/* ─────────────────────────────────────────
+   TABLE WRAPPERS: all tables need scroll
+   container — add it globally
+   ───────────────────────────────────────── */
+.table-card {
+  overflow: hidden; /* clip card corners */
+}
+
+.table-card > div:first-of-type {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure table cells don't force layout breaks */
+.data-table,
+.markets-table,
+.compare-table {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────
+   TICKER: stop bleed on small viewports
+   ───────────────────────────────────────── */
+@media (max-width: 479px) {
+  .ticker-item .symbol { font-size: 10px; }
+  .ticker-item .price  { display: none; }
+  .ticker-item .change { font-size: 10px; }
+}
+
+/* ─────────────────────────────────────────
+   ULTRA-WIDE  ≥ 1920px: prevent content
+   stretching on 4K monitors
+   ───────────────────────────────────────── */
+@media (min-width: 1920px) {
+  .hero-content { max-width: 1400px; margin-inline: auto; }
+  .plans-grid   { max-width: 1200px; margin-inline: auto; }
+  .features-grid { max-width: 1200px; margin-inline: auto; }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link active"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html" class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link"><span class="icon">📋</span> Transactions</a>
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html" class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html" class="sidebar-link"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar">JS</div><div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div></a></div>
+  </aside>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><h1 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">Portfolio</h1></div>
+      <div class="topbar-actions"><a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a><a href="notifications.html" class="topbar-icon-btn">🔔<span class="notif-dot"></span></a><a href="profile.html" class="topbar-icon-btn">👤</a></div>
+    </div>
+    <div class="dash-content">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--sp-4);margin-bottom:var(--sp-6)">
+  <div><h1 class="dash-page-title">Portfolio</h1><p class="dash-page-sub">Your complete investment portfolio overview</p></div>
+  <a href="deposits.html" class="btn btn-primary">+ New Investment</a>
+</div>
+<div class="kpi-grid">
+  <div class="kpi-card blue"><div class="kpi-icon">💼</div><div class="kpi-label">Portfolio Value</div><div class="kpi-value">$103,480</div><div class="kpi-change up">+12.4% this month</div></div>
+  <div class="kpi-card teal"><div class="kpi-icon">📈</div><div class="kpi-label">Total Profit</div><div class="kpi-value">$51,240</div><div class="kpi-change up">+89.3% all time</div></div>
+  <div class="kpi-card gold"><div class="kpi-icon">💵</div><div class="kpi-label">Invested Capital</div><div class="kpi-value">$52,240</div><div class="kpi-change up">Across 4 plans</div></div>
+  <div class="kpi-card green"><div class="kpi-icon">🎯</div><div class="kpi-label">ROI</div><div class="kpi-value">89.3%</div><div class="kpi-change up">All time return</div></div>
+</div>
+<div class="chart-row" style="margin-top:var(--sp-4)">
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Portfolio Performance</div><div class="chart-card-sub">12-month growth vs benchmark</div></div><div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:var(--primary-500)"></span>Portfolio</span><span class="legend-item"><span class="legend-dot" style="background:rgba(148,163,184,0.5)"></span>Benchmark</span></div></div>
+    <div style="height:260px"><canvas id="portfolioChart"></canvas></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Asset Allocation</div><div class="chart-card-sub">By class</div></div></div>
+    <div style="height:160px"><canvas id="allocationChart"></canvas></div>
+    <div class="allocation-list">
+      <div class="allocation-item"><span class="alloc-dot" style="background:#1B6FE8"></span><span class="alloc-label">Crypto</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#1B6FE8" data-width="35%"></div></div><span class="alloc-pct">35%</span></div>
+      <div class="allocation-item"><span class="alloc-dot" style="background:#00D4AA"></span><span class="alloc-label">Stocks</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#00D4AA" data-width="30%"></div></div><span class="alloc-pct">30%</span></div>
+      <div class="allocation-item"><span class="alloc-dot" style="background:#F5C842"></span><span class="alloc-label">Forex</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#F5C842" data-width="15%"></div></div><span class="alloc-pct">15%</span></div>
+      <div class="allocation-item"><span class="alloc-dot" style="background:#8B5CF6"></span><span class="alloc-label">Commodities</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#8B5CF6" data-width="12%"></div></div><span class="alloc-pct">12%</span></div>
+      <div class="allocation-item"><span class="alloc-dot" style="background:#4A5568"></span><span class="alloc-label">Cash</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#4A5568" data-width="8%"></div></div><span class="alloc-pct">8%</span></div>
+    </div>
+  </div>
+</div>
+<div class="chart-card" style="margin-top:var(--sp-4)">
+  <div class="chart-card-header"><div><div class="chart-card-title">Monthly Earnings</div><div class="chart-card-sub">Net profit per month</div></div></div>
+  <div style="height:200px"><canvas id="earningsChart"></canvas></div>
+</div></div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body></html>

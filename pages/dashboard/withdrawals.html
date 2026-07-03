@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Withdrawals – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html" class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html" class="sidebar-link active"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link"><span class="icon">📋</span> Transactions</a>
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html" class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html" class="sidebar-link"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar">JS</div><div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div></a></div>
+  </aside>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><h1 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">Withdrawals</h1></div>
+      <div class="topbar-actions"><a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a><a href="notifications.html" class="topbar-icon-btn">🔔<span class="notif-dot"></span></a><a href="profile.html" class="topbar-icon-btn">👤</a></div>
+    </div>
+    <div class="dash-content">
+<div style="margin-bottom:var(--sp-6)"><h1 class="dash-page-title">Withdrawals</h1><p class="dash-page-sub">Withdraw earnings to your wallet or bank account</p></div>
+<div class="kpi-grid kpi-grid--3col" style="margin-bottom:var(--sp-6)">
+  <div class="kpi-card blue"><div class="kpi-icon">💰</div><div class="kpi-label">Available Balance</div><div class="kpi-value">$8,240</div><div class="kpi-change up">Ready to withdraw</div></div>
+  <div class="kpi-card teal"><div class="kpi-icon">📤</div><div class="kpi-label">Total Withdrawn</div><div class="kpi-value">$9,000</div><div class="kpi-change up">3 withdrawals</div></div>
+  <div class="kpi-card gold"><div class="kpi-icon">⏳</div><div class="kpi-label">Pending</div><div class="kpi-value">$0</div><div class="kpi-change up">None pending</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6)" class="wd-grid">
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Request Withdrawal</div><div class="chart-card-sub">Available: $8,240.00</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-4);margin-top:var(--sp-4)">
+      <div class="form-group"><label class="form-label">Withdrawal Method</label><select class="form-input"><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option><option>USDT TRC20</option><option>Bank Wire Transfer</option></select></div>
+      <div class="form-group"><label class="form-label">Wallet Address / Bank Details</label><input class="form-input" type="text" placeholder="Enter your BTC wallet address"/></div>
+      <div class="form-group"><label class="form-label">Amount (USD)</label><input class="form-input" type="number" placeholder="Min. $50" id="wdAmount"/></div>
+      <div style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:var(--sp-4)">
+        <div style="display:flex;justify-content:space-between;font-size:var(--text-sm);margin-bottom:var(--sp-2)"><span style="color:var(--text-muted)">Network Fee</span><span style="color:var(--text-primary)">~$2.00</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:var(--text-sm);font-weight:700"><span style="color:var(--text-muted)">You Receive</span><span style="color:var(--success-500)">$0.00</span></div>
+      </div>
+      <div style="display:flex;gap:var(--sp-2);padding:var(--sp-3);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:var(--r-md);font-size:var(--text-xs);color:var(--warning-500)">⚠️ Withdrawals over $5,000 require completed KYC verification.</div>
+      <button class="btn btn-primary btn-lg w-full" style="justify-content:center">Request Withdrawal →</button>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-card-header"><div><div class="chart-card-title">Processing Times</div><div class="chart-card-sub">Expected delivery windows</div></div></div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-4)">
+      <div style="padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:var(--sp-3);align-items:center"><span style="font-size:24px">₿</span><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">Bitcoin</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Network fee ~$2</div></div></div><span class="badge badge-green">15–60 min</span></div>
+      <div style="padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:var(--sp-3);align-items:center"><span style="font-size:24px">Ξ</span><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">Ethereum</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Network fee ~$3</div></div></div><span class="badge badge-green">15–60 min</span></div>
+      <div style="padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:var(--sp-3);align-items:center"><span style="font-size:24px">₮</span><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">USDT TRC20</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Network fee ~$1</div></div></div><span class="badge badge-green">5–15 min</span></div>
+      <div style="padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:var(--sp-3);align-items:center"><span style="font-size:24px">🏦</span><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">Bank Wire</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Fee $15–30</div></div></div><span class="badge badge-gold">1–3 days</span></div>
+    </div>
+  </div>
+</div>
+<style>.wd-grid{grid-template-columns:1fr 1fr}@media(max-width:767px){.wd-grid{grid-template-columns:1fr}}</style>
+<div class="table-card" style="margin-top:var(--sp-6)">
+  <div class="table-header"><div class="chart-card-title">Withdrawal History</div></div>
+  <div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Destination</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Jun 25, 2025</td><td style="color:var(--error-500);font-weight:600">-$2,000</td><td>Bitcoin</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">bc1q...8xwd</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 10, 2025</td><td style="color:var(--error-500);font-weight:600">-$5,000</td><td>Bank Wire</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">Barclays ****4821</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>May 15, 2025</td><td style="color:var(--error-500);font-weight:600">-$2,000</td><td>USDT TRC20</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">TRX...9k2p</td><td><span class="status-pill completed">Completed</span></td></tr>
+  </tbody></table></div>
+</div></div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body></html>

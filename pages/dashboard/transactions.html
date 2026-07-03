@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transactions – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html" class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link active"><span class="icon">📋</span> Transactions</a>
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html" class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html" class="sidebar-link"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar">JS</div><div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div></a></div>
+  </aside>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><h1 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">Transactions</h1></div>
+      <div class="topbar-actions"><a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a><a href="notifications.html" class="topbar-icon-btn">🔔<span class="notif-dot"></span></a><a href="profile.html" class="topbar-icon-btn">👤</a></div>
+    </div>
+    <div class="dash-content">
+<div style="margin-bottom:var(--sp-6)"><h1 class="dash-page-title">Transactions</h1><p class="dash-page-sub">Complete history of all account activity</p></div>
+<div class="kpi-grid" style="margin-bottom:var(--sp-6)">
+  <div class="kpi-card blue"><div class="kpi-icon">📥</div><div class="kpi-label">Total Deposited</div><div class="kpi-value">$50,000</div></div>
+  <div class="kpi-card teal"><div class="kpi-icon">📈</div><div class="kpi-label">Profits Earned</div><div class="kpi-value">$51,240</div></div>
+  <div class="kpi-card gold"><div class="kpi-icon">📤</div><div class="kpi-label">Total Withdrawn</div><div class="kpi-value">$9,000</div></div>
+  <div class="kpi-card green"><div class="kpi-icon">🤝</div><div class="kpi-label">Referral Earnings</div><div class="kpi-value">$1,240</div></div>
+</div>
+<div class="table-card">
+  <div class="table-header">
+    <div><div class="chart-card-title">All Transactions</div><div class="chart-card-sub">Showing all activity</div></div>
+    <div style="display:flex;gap:var(--sp-3)">
+      <select class="filter-select"><option>All Types</option><option>Deposits</option><option>Withdrawals</option><option>Profits</option><option>Referrals</option></select>
+      <select class="filter-select"><option>All Status</option><option>Completed</option><option>Pending</option><option>Failed</option></select>
+    </div>
+  </div>
+  <div style="overflow-x:auto"><table class="data-table"><thead><tr><th data-sort>Date</th><th data-sort>Type</th><th data-sort>Amount</th><th>Method / Plan</th><th>Reference</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Jun 28, 2025 14:32</td><td><div class="tx-type"><div class="tx-icon deposit">💳</div>Deposit</div></td><td style="color:var(--success-500);font-weight:600">+$5,000</td><td>USDT TRC20</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">0xTx8f2a...4e92</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 28, 2025 14:35</td><td><div class="tx-type"><div class="tx-icon investment">💹</div>Investment</div></td><td style="color:var(--primary-400);font-weight:600">-$5,000</td><td>Elite Plan</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">INV-20250628</td><td><span class="status-pill active">Active</span></td></tr>
+    <tr><td>Jun 27, 2025 09:00</td><td><div class="tx-type"><div class="tx-icon investment">💹</div>Daily Profit</div></td><td style="color:var(--success-500);font-weight:600">+$1,260</td><td>Elite Plan</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">PROF-20250627</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 25, 2025 11:18</td><td><div class="tx-type"><div class="tx-icon withdrawal">🏦</div>Withdrawal</div></td><td style="color:var(--error-500);font-weight:600">-$2,000</td><td>Bitcoin</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">WD-20250625</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 20, 2025 16:44</td><td><div class="tx-type"><div class="tx-icon referral">🤝</div>Referral</div></td><td style="color:var(--gold-500);font-weight:600">+$175</td><td>5% Commission</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">REF-20250620</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 15, 2025 10:02</td><td><div class="tx-type"><div class="tx-icon deposit">💳</div>Deposit</div></td><td style="color:var(--success-500);font-weight:600">+$10,000</td><td>Bank Wire</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">WIRE-20250615</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 10, 2025 09:30</td><td><div class="tx-type"><div class="tx-icon withdrawal">🏦</div>Withdrawal</div></td><td style="color:var(--error-500);font-weight:600">-$5,000</td><td>Bank Wire</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">WD-20250610</td><td><span class="status-pill completed">Completed</span></td></tr>
+    <tr><td>Jun 1, 2025 08:00</td><td><div class="tx-type"><div class="tx-icon deposit">💳</div>Deposit</div></td><td style="color:var(--success-500);font-weight:600">+$25,000</td><td>Bitcoin</td><td style="font-family:monospace;font-size:11px;color:var(--text-muted)">bc1q...w3xl</td><td><span class="status-pill completed">Completed</span></td></tr>
+  </tbody></table></div>
+</div></div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body></html>

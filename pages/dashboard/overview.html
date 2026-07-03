@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B6FE8'/><path d='M6 20l6-6 5 5 9-12' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" role="navigation" aria-label="Dashboard navigation">
+    <div class="sidebar-header">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none">
+        <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div>
+        <span class="logo-text">Century<span>Invest</span></span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link active"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html"     class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html"  class="sidebar-link"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link"><span class="icon">📋</span> Transactions</a>
+
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html"     class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html"           class="sidebar-link"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html"       class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../auth/login.html" class="sidebar-user">
+        <div class="user-avatar">JS</div>
+        <div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="dash-main">
+    <!-- Topbar -->
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <button class="topbar-icon-btn" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="topbar-search">
+          <span style="color:var(--text-muted);font-size:16px">🔍</span>
+          <input type="search" placeholder="Search transactions, plans…" aria-label="Search"/>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a>
+        <a href="notifications.html" class="topbar-icon-btn" aria-label="Notifications"><span>🔔</span><span class="notif-dot"></span></a>
+        <a href="profile.html" class="topbar-icon-btn" aria-label="Profile">👤</a>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="dash-content">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-4)">
+        <div>
+          <h1 class="dash-page-title">Good morning, James 👋</h1>
+          <p class="dash-page-sub">Here's your portfolio summary for today, June 29 2025</p>
+        </div>
+        <div style="display:flex;gap:var(--sp-3)">
+          <a href="deposits.html"    class="btn btn-primary">Deposit Funds</a>
+          <a href="withdrawals.html" class="btn btn-outline">Withdraw</a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card blue">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-label">Total Balance</div>
+          <div class="kpi-value">$103,480</div>
+          <div class="kpi-change up">↑ 12.4% this month</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-label">Total Profit</div>
+          <div class="kpi-value">$51,240</div>
+          <div class="kpi-change up">↑ 89.3% all time</div>
+        </div>
+        <div class="kpi-card gold">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-label">Today's Earnings</div>
+          <div class="kpi-value">$1,284</div>
+          <div class="kpi-change up">↑ 4.2% vs yesterday</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon">🔄</div>
+          <div class="kpi-label">Active Plans</div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-change up">All earning</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="chart-row">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Portfolio Performance</div>
+              <div class="chart-card-sub">vs. benchmark index · 12 months</div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:var(--primary-500)"></span>Portfolio</span>
+              <span class="legend-item"><span class="legend-dot" style="background:rgba(148,163,184,0.5)"></span>Benchmark</span>
+            </div>
+          </div>
+          <div style="height:260px"><canvas id="portfolioChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">Allocation</div>
+              <div class="chart-card-sub">By asset class</div>
+            </div>
+          </div>
+          <div style="height:160px"><canvas id="allocationChart"></canvas></div>
+          <div class="allocation-list">
+            <div class="allocation-item"><span class="alloc-dot" style="background:#1B6FE8"></span><span class="alloc-label">Crypto</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#1B6FE8" data-width="35%"></div></div><span class="alloc-pct">35%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#00D4AA"></span><span class="alloc-label">Stocks</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#00D4AA" data-width="30%"></div></div><span class="alloc-pct">30%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#F5C842"></span><span class="alloc-label">Forex</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#F5C842" data-width="15%"></div></div><span class="alloc-pct">15%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#8B5CF6"></span><span class="alloc-label">Commodities</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#8B5CF6" data-width="12%"></div></div><span class="alloc-pct">12%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#4A5568"></span><span class="alloc-label">Cash</span><div class="alloc-bar-wrap"><div class="alloc-bar" style="background:#4A5568" data-width="8%"></div></div><span class="alloc-pct">8%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Investments Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <div><div class="chart-card-title">Active Investments</div><div class="chart-card-sub">4 plans currently running</div></div>
+          <a href="investments.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table" aria-label="Active investments">
+            <thead>
+              <tr>
+                <th data-sort>Plan</th>
+                <th data-sort>Invested</th>
+                <th data-sort>Daily ROI</th>
+                <th data-sort>Earned</th>
+                <th data-sort>Progress</th>
+                <th>Status</th>
+                <th>Maturity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="tx-type"><div class="tx-icon investment">💎</div><div><div style="font-weight:600">Premium Plan</div><div style="font-size:11px;color:var(--text-muted)">Started May 1</div></div></div></td>
+                <td style="font-weight:600">$10,000</td>
+                <td><span style="color:var(--success-500);font-weight:600">4.2%</span></td>
+                <td style="color:var(--success-500);font-weight:700">+$11,340</td>
+                <td>
+                  <div style="width:80px">
+                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">59/90 days</div>
+                    <div style="height:4px;background:var(--border-default);border-radius:4px;overflow:hidden"><div style="width:66%;height:100%;background:var(--primary-500);border-radius:4px"></div></div>
+                  </div>
+                </td>
+                <td><span class="status-pill active">● Active</span></td>
+                <td style="color:var(--text-muted);font-size:var(--text-xs)">Jul 29, 2025</td>
+              </tr>
+              <tr>
+                <td><div class="tx-type"><div class="tx-icon investment">📈</div><div><div style="font-weight:600">Growth Plan</div><div style="font-size:11px;color:var(--text-muted)">Started Apr 15</div></div></div></td>
+                <td style="font-weight:600">$3,500</td>
+                <td><span style="color:var(--success-500);font-weight:600">2.8%</span></td>
+                <td style="color:var(--success-500);font-weight:700">+$6,762</td>
+                <td>
+                  <div style="width:80px">
+                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">75/60 days</div>
+                    <div style="height:4px;background:var(--border-default);border-radius:4px;overflow:hidden"><div style="width:100%;height:100%;background:var(--accent-500);border-radius:4px"></div></div>
+                  </div>
+                </td>
+                <td><span class="status-pill completed">✓ Matured</span></td>
+                <td style="color:var(--text-muted);font-size:var(--text-xs)">Jun 14, 2025</td>
+              </tr>
+              <tr>
+                <td><div class="tx-type"><div class="tx-icon investment">🌱</div><div><div style="font-weight:600">Starter Plan</div><div style="font-size:11px;color:var(--text-muted)">Started Jun 10</div></div></div></td>
+                <td style="font-weight:600">$500</td>
+                <td><span style="color:var(--success-500);font-weight:600">1.8%</span></td>
+                <td style="color:var(--success-500);font-weight:700">+$171</td>
+                <td>
+                  <div style="width:80px">
+                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">19/30 days</div>
+                    <div style="height:4px;background:var(--border-default);border-radius:4px;overflow:hidden"><div style="width:63%;height:100%;background:var(--gold-500);border-radius:4px"></div></div>
+                  </div>
+                </td>
+                <td><span class="status-pill active">● Active</span></td>
+                <td style="color:var(--text-muted);font-size:var(--text-xs)">Jul 10, 2025</td>
+              </tr>
+              <tr>
+                <td><div class="tx-type"><div class="tx-icon" style="background:rgba(139,92,246,0.15)">👑</div><div><div style="font-weight:600">Elite Plan</div><div style="font-size:11px;color:var(--text-muted)">Started Jun 1</div></div></div></td>
+                <td style="font-weight:600">$30,000</td>
+                <td><span style="color:var(--success-500);font-weight:600">6.0%</span></td>
+                <td style="color:var(--success-500);font-weight:700">+$32,760</td>
+                <td>
+                  <div style="width:80px">
+                    <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">28/120 days</div>
+                    <div style="height:4px;background:var(--border-default);border-radius:4px;overflow:hidden"><div style="width:23%;height:100%;background:#8B5CF6;border-radius:4px"></div></div>
+                  </div>
+                </td>
+                <td><span class="status-pill active">● Active</span></td>
+                <td style="color:var(--text-muted);font-size:var(--text-xs)">Sep 28, 2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="table-card" style="margin-top:var(--sp-4)">
+        <div class="table-header">
+          <div><div class="chart-card-title">Recent Transactions</div><div class="chart-card-sub">Last 5 transactions</div></div>
+          <a href="transactions.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table" aria-label="Recent transactions">
+            <thead><tr><th>Type</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="tx-type"><div class="tx-icon deposit">💳</div><span>Deposit</span></div></td><td style="color:var(--success-500);font-weight:600">+$5,000</td><td>USDT TRC20</td><td>Jun 28, 2025</td><td><span class="status-pill completed">Completed</span></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon investment">📈</div><span>Investment</span></div></td><td style="color:var(--primary-400);font-weight:600">$5,000</td><td>Elite Plan</td><td>Jun 28, 2025</td><td><span class="status-pill active">Active</span></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon withdrawal">🏦</div><span>Withdrawal</span></div></td><td style="color:var(--error-500);font-weight:600">-$2,000</td><td>BTC Wallet</td><td>Jun 25, 2025</td><td><span class="status-pill completed">Completed</span></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon referral">🤝</div><span>Referral Bonus</span></div></td><td style="color:var(--gold-500);font-weight:600">+$175</td><td>Referral</td><td>Jun 20, 2025</td><td><span class="status-pill completed">Completed</span></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon deposit">💳</div><span>Deposit</span></div></td><td style="color:var(--success-500);font-weight:600">+$10,000</td><td>Bank Wire</td><td>Jun 15, 2025</td><td><span class="status-pill completed">Completed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /dash-content -->
+  </div><!-- /dash-main -->
+</div><!-- /dash-layout -->
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

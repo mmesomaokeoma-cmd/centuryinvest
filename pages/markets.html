@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Markets – CenturyInvest</title>
+  <meta name="description" content="Live market data across crypto, stocks, forex and commodities. Track real-time prices and performance."/>
+  <link rel="stylesheet" href="../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../assets/css/home.css"/>
+  <link rel="stylesheet" href="../assets/css/mobile.css"/>
+  <style>
+    .market-hero{padding:var(--sp-24) 0 var(--sp-12);background:var(--bg-surface);border-bottom:1px solid var(--border-subtle);text-align:center}
+    .market-tabs{display:flex;gap:var(--sp-2);margin-bottom:var(--sp-6);flex-wrap:wrap}
+    .market-tab{padding:8px 20px;border-radius:var(--r-full);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:all var(--transition-fast);border:1px solid var(--border-default);color:var(--text-secondary);background:transparent}
+    .market-tab.active{background:var(--primary-500);color:white;border-color:var(--primary-500)}
+    .market-tab:hover:not(.active){color:var(--text-primary);background:var(--bg-elevated)}
+    .price-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-xl);padding:var(--sp-6);transition:all var(--transition-base)}
+    .price-card:hover{border-color:var(--primary-500);transform:translateY(-2px);box-shadow:var(--shadow-glow-blue)}
+    .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+    @media(max-width:1023px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:767px){.price-grid{grid-template-columns:1fr}}
+    @media(max-width:767px){.price-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="ticker-bar"><div class="ticker-inner"></div></div>
+<header class="navbar"><div class="container"><nav class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+  <ul class="nav-menu"><li><a href="plans.html" class="nav-link">Plans</a></li><li><a href="markets.html" class="nav-link active">Markets</a></li><li><a href="about.html" class="nav-link">About</a></li><li><a href="faq.html" class="nav-link">FAQ</a></li><li><a href="contact.html" class="nav-link">Contact</a></li></ul>
+  <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost hide-mobile">Log In</a><a href="auth/signup.html" class="btn btn-primary">Get Started</a><button class="nav-toggle"><span></span><span></span><span></span></button></div>
+</nav></div></header>
+<nav class="mobile-nav"><div class="mobile-nav-header"><a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><button class="mobile-nav-close" style="font-size:24px;color:var(--text-muted);cursor:pointer;background:none;border:none">✕</button></div><div class="mobile-nav-links"><a href="plans.html" class="mobile-nav-link">Plans →</a><a href="markets.html" class="mobile-nav-link">Markets →</a><a href="about.html" class="mobile-nav-link">About →</a><a href="faq.html" class="mobile-nav-link">FAQ →</a></div><div class="mobile-nav-actions"><a href="auth/login.html" class="btn btn-outline w-full" style="justify-content:center">Log In</a><a href="auth/signup.html" class="btn btn-primary w-full" style="justify-content:center">Get Started</a></div></nav>
+
+<main>
+<section class="market-hero">
+  <div class="container">
+    <div class="section-eyebrow" style="justify-content:center">Live Data</div>
+    <h1 class="section-title">Global Markets<br/><span class="text-gradient-blue">Real-Time Tracking</span></h1>
+    <p class="section-sub" style="max-width:540px;margin-inline:auto">Monitor crypto, equities, forex and commodities — all in one place. Data updated every 30 seconds.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Tabs -->
+    <div class="market-tabs" id="marketTabs">
+      <button class="market-tab active" onclick="filterMarket('all',this)">All Assets</button>
+      <button class="market-tab" onclick="filterMarket('crypto',this)">Crypto</button>
+      <button class="market-tab" onclick="filterMarket('stocks',this)">Stocks</button>
+      <button class="market-tab" onclick="filterMarket('forex',this)">Forex</button>
+      <button class="market-tab" onclick="filterMarket('commodities',this)">Commodities</button>
+    </div>
+
+    <!-- Price Cards -->
+    <div class="price-grid" id="priceGrid">
+      <div class="price-card" data-cat="crypto" data-reveal><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(247,147,26,0.15);display:flex;align-items:center;justify-content:center;font-size:20px">₿</div><div><div style="font-weight:700">Bitcoin</div><div style="font-size:var(--text-xs);color:var(--text-muted)">BTC/USD</div></div></div><span class="badge badge-green">+2.41%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$67,234</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Market Cap: $1.32T · Vol: $38.4B</div></div>
+
+      <div class="price-card" data-cat="crypto" data-reveal data-delay="0.05"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(98,126,234,0.15);display:flex;align-items:center;justify-content:center;font-size:20px">Ξ</div><div><div style="font-weight:700">Ethereum</div><div style="font-size:var(--text-xs);color:var(--text-muted)">ETH/USD</div></div></div><span class="badge badge-green">+1.87%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$3,891</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Market Cap: $468B · Vol: $19.2B</div></div>
+
+      <div class="price-card" data-cat="stocks" data-reveal data-delay="0.1"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(27,111,232,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--primary-400)">SPX</div><div><div style="font-weight:700">S&amp;P 500</div><div style="font-size:var(--text-xs);color:var(--text-muted)">INDEX</div></div></div><span class="badge badge-green">+0.63%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$5,429</div><div style="font-size:var(--text-xs);color:var(--text-muted)">52W High: $5,502 · Vol: 3.2B</div></div>
+
+      <div class="price-card" data-cat="stocks" data-reveal data-delay="0.15"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(0,212,170,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--accent-500)">NDX</div><div><div style="font-weight:700">NASDAQ 100</div><div style="font-size:var(--text-xs);color:var(--text-muted)">INDEX</div></div></div><span class="badge badge-green">+0.82%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$17,891</div><div style="font-size:var(--text-xs);color:var(--text-muted)">52W High: $18,204 · Vol: 1.8B</div></div>
+
+      <div class="price-card" data-cat="commodities" data-reveal data-delay="0.2"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(245,200,66,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--gold-500)">Au</div><div><div style="font-weight:700">Gold</div><div style="font-size:var(--text-xs);color:var(--text-muted)">XAU/USD</div></div></div><span class="badge badge-red">-0.24%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$2,341</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Market Cap: $14.8T · Oz/Day: 3.2M</div></div>
+
+      <div class="price-card" data-cat="forex" data-reveal data-delay="0.25"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(0,212,170,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--accent-500)">€</div><div><div style="font-weight:700">EUR/USD</div><div style="font-size:var(--text-xs);color:var(--text-muted)">FOREX</div></div></div><span class="badge badge-green">+0.12%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$1.0847</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Daily Range: 1.0802–1.0862</div></div>
+
+      <div class="price-card" data-cat="crypto" data-reveal data-delay="0.3"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(243,186,47,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#F3BA2F">BNB</div><div><div style="font-weight:700">BNB</div><div style="font-size:var(--text-xs);color:var(--text-muted)">BNB/USD</div></div></div><span class="badge badge-green">+3.12%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$612</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Market Cap: $89.4B · Vol: $2.1B</div></div>
+
+      <div class="price-card" data-cat="commodities" data-reveal data-delay="0.35"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--sp-4)"><div style="display:flex;align-items:center;gap:var(--sp-3)"><div style="width:40px;height:40px;border-radius:50%;background:rgba(148,163,184,0.15);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#94A3B8">Oil</div><div><div style="font-weight:700">WTI Crude</div><div style="font-size:var(--text-xs);color:var(--text-muted)">OIL/USD</div></div></div><span class="badge badge-red">-0.58%</span></div><div style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:800;color:var(--text-primary);margin-bottom:4px">$79.42</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Daily Range: $78.90–$80.21</div></div>
+    </div>
+
+    <!-- Full Table -->
+    <div class="card" style="overflow:hidden;margin-top:var(--sp-12)" data-reveal>
+      <div style="padding:var(--sp-6);border-bottom:1px solid var(--border-subtle)"><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">Full Market Overview</h3></div>
+      <div style="overflow-x:auto">
+        <table class="markets-table" aria-label="Full market data">
+          <thead><tr><th>#</th><th>Asset</th><th>Price</th><th>1h%</th><th>24h%</th><th>7d%</th><th>Market Cap</th><th>Volume 24h</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--text-muted)">1</td><td><div class="asset-info"><div class="asset-icon" style="background:rgba(247,147,26,0.15);color:#F7931A">₿</div><div><div class="asset-name">Bitcoin</div><div class="asset-ticker">BTC</div></div></div></td><td style="font-weight:600">$67,234.12</td><td class="price-up">+0.42%</td><td class="price-up price-change">+2.41%</td><td class="price-up price-change">+8.73%</td><td>$1.32T</td><td>$38.4B</td></tr>
+            <tr><td style="color:var(--text-muted)">2</td><td><div class="asset-info"><div class="asset-icon" style="background:rgba(98,126,234,0.15);color:#627EEA">Ξ</div><div><div class="asset-name">Ethereum</div><div class="asset-ticker">ETH</div></div></div></td><td style="font-weight:600">$3,891.05</td><td class="price-up">+0.21%</td><td class="price-up price-change">+1.87%</td><td class="price-up price-change">+6.24%</td><td>$468B</td><td>$19.2B</td></tr>
+            <tr><td style="color:var(--text-muted)">3</td><td><div class="asset-info"><div class="asset-icon" style="background:rgba(243,186,47,0.15);color:#F3BA2F"><span style="font-size:12px;font-weight:700">BNB</span></div><div><div class="asset-name">BNB</div><div class="asset-ticker">BNB</div></div></div></td><td style="font-weight:600">$612.34</td><td class="price-up">+0.84%</td><td class="price-up price-change">+3.12%</td><td class="price-up price-change">+9.41%</td><td>$89.4B</td><td>$2.1B</td></tr>
+            <tr><td style="color:var(--text-muted)">4</td><td><div class="asset-info"><div class="asset-icon" style="background:rgba(38,161,123,0.15);color:#26A17B"><span style="font-size:11px;font-weight:700">USDT</span></div><div><div class="asset-name">Tether</div><div class="asset-ticker">USDT</div></div></div></td><td style="font-weight:600">$1.0001</td><td style="color:var(--text-muted)">0.00%</td><td style="color:var(--text-muted)">+0.01%</td><td style="color:var(--text-muted)">0.00%</td><td>$112B</td><td>$65.4B</td></tr>
+            <tr><td style="color:var(--text-muted)">5</td><td><div class="asset-info"><div class="asset-icon" style="background:rgba(27,111,232,0.15);color:var(--primary-400)"><span style="font-size:11px;font-weight:700">SOL</span></div><div><div class="asset-name">Solana</div><div class="asset-ticker">SOL</div></div></div></td><td style="font-weight:600">$172.48</td><td class="price-up">+1.24%</td><td class="price-up price-change">+4.18%</td><td class="price-down price-change">-2.31%</td><td>$80.2B</td><td>$4.8B</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="container"><div class="cta-banner" data-reveal><div class="cta-banner-content"><h2>Invest in Any of These Markets</h2><p>Our algorithmic strategies trade across all asset classes simultaneously for maximum diversification.</p><a href="auth/signup.html" class="btn" style="background:white;color:var(--primary-600);font-weight:700;padding:14px 32px;border-radius:var(--r-lg)">Start Investing Today</a></div></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-grid"><div class="footer-brand"><a href="../index.html" class="nav-logo" style="display:inline-flex;margin-bottom:var(--sp-3)"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><p>Institutional-grade strategies for every investor.</p></div><div class="footer-col"><h4>Invest</h4><div class="footer-links"><a href="plans.html" class="footer-link">Plans</a><a href="markets.html" class="footer-link">Markets</a></div></div><div class="footer-col"><h4>Company</h4><div class="footer-links"><a href="about.html" class="footer-link">About</a><a href="contact.html" class="footer-link">Contact</a></div></div><div class="footer-col"><h4>Legal</h4><div class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></div></div></div></div><div class="footer-bottom"><p>© 2025 CenturyInvest Ltd. All rights reserved.</p></div></div></footer>
+<div class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+<script>
+function filterMarket(cat, btn) {
+  document.querySelectorAll('.market-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#priceGrid .price-card').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

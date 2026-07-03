@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>User Management – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+      <span class="admin-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link active"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../auth/login.html" class="sidebar-user">
+        <div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div>
+        <div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div>
+      </a>
+    </div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <button class="topbar-icon-btn" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="topbar-search"><span style="color:var(--text-muted);font-size:16px">🔍</span><input type="search" placeholder="Search users by name or email…" aria-label="Search"/></div>
+      </div>
+      <div class="topbar-actions"><a href="settings.html" class="topbar-icon-btn">⚙️</a></div>
+    </div>
+
+    <div class="dash-content">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-4)">
+        <div><h1 class="dash-page-title">User Management</h1><p class="dash-page-sub">48,392 total users · 47,810 verified</p></div>
+        <button class="btn btn-primary">+ Add User</button>
+      </div>
+
+      <div class="filter-bar" style="margin-top:var(--sp-6);margin-bottom:var(--sp-2)">
+        <select class="filter-select"><option>All Statuses</option><option>Active</option><option>Suspended</option><option>Pending KYC</option></select>
+        <select class="filter-select"><option>All Plans</option><option>Starter</option><option>Growth</option><option>Premium</option><option>Elite</option></select>
+        <select class="filter-select"><option>All Countries</option><option>United States</option><option>United Kingdom</option><option>Nigeria</option><option>India</option></select>
+        <select class="filter-select"><option>Sort: Newest</option><option>Sort: Oldest</option><option>Sort: Highest Balance</option></select>
+      </div>
+
+      <div class="table-card">
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th data-sort>User</th><th data-sort>Email</th><th data-sort>Balance</th><th data-sort>Plan</th><th>KYC</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:32px;height:32px;font-size:12px">JS</div><span style="font-weight:600">James Smith</span></div></td><td style="color:var(--text-secondary)">james@email.com</td><td style="font-weight:600">$103,480</td><td><span class="badge badge-blue">Premium</span></td><td><span class="status-pill completed">Verified</span></td><td><span class="status-pill active">Active</span></td><td style="color:var(--text-muted);font-size:var(--text-xs)">Jan 14, 2025</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('userModal')">View</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#00D4AA,#1B6FE8)">AM</div><span style="font-weight:600">Amara Mensah</span></div></td><td style="color:var(--text-secondary)">amara@email.com</td><td style="font-weight:600">$48,210</td><td><span class="badge badge-teal">Growth</span></td><td><span class="status-pill completed">Verified</span></td><td><span class="status-pill active">Active</span></td><td style="color:var(--text-muted);font-size:var(--text-xs)">Feb 2, 2025</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('userModal')">View</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#F5C842,#E8834A)">RS</div><span style="font-weight:600">Ravi Sharma</span></div></td><td style="color:var(--text-secondary)">ravi@email.com</td><td style="font-weight:600">$215,900</td><td><span class="badge" style="background:rgba(139,92,246,0.15);color:#A78BFA">Elite</span></td><td><span class="status-pill completed">Verified</span></td><td><span class="status-pill active">Active</span></td><td style="color:var(--text-muted);font-size:var(--text-xs)">Nov 28, 2024</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('userModal')">View</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#8B5CF6,#1B6FE8)">TW</div><span style="font-weight:600">Tom Walsh</span></div></td><td style="color:var(--text-secondary)">tom@email.com</td><td style="font-weight:600">$850</td><td><span class="badge" style="background:rgba(27,111,232,0.1);color:var(--primary-400)">Starter</span></td><td><span class="status-pill pending">Pending</span></td><td><span class="status-pill pending">Restricted</span></td><td style="color:var(--text-muted);font-size:var(--text-xs)">Jun 25, 2025</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('userModal')">View</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#EF4444,#F59E0B)">NK</div><span style="font-weight:600">Nadia Khan</span></div></td><td style="color:var(--text-secondary)">nadia@email.com</td><td style="font-weight:600">$0</td><td>—</td><td><span class="status-pill failed">Rejected</span></td><td><span class="status-pill failed">Suspended</span></td><td style="color:var(--text-muted);font-size:var(--text-xs)">May 18, 2025</td><td><button class="btn btn-ghost btn-sm" onclick="openModal('userModal')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:var(--sp-4) var(--sp-6);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-subtle)">
+          <span style="font-size:var(--text-xs);color:var(--text-muted)">Showing 1–5 of 48,392 users</span>
+          <div style="display:flex;gap:var(--sp-2)"><button class="btn btn-outline btn-sm" disabled>← Prev</button><button class="btn btn-outline btn-sm">Next →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- User Detail Modal -->
+<div class="modal-backdrop" id="userModal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">User Details — James Smith</span><span class="modal-close" onclick="closeModal('userModal')">✕</span></div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:var(--sp-4);margin-bottom:var(--sp-6)">
+        <div class="user-avatar" style="width:56px;height:56px;font-size:18px">JS</div>
+        <div><div style="font-weight:700;font-size:var(--text-lg);color:var(--text-primary)">James Smith</div><div style="color:var(--text-muted);font-size:var(--text-sm)">james@email.com · United States</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-6)">
+        <div><div class="form-label">Total Balance</div><div style="font-weight:700;font-size:var(--text-lg);color:var(--text-primary)">$103,480</div></div>
+        <div><div class="form-label">Active Plan</div><div style="font-weight:700;font-size:var(--text-lg);color:var(--text-primary)">Premium</div></div>
+        <div><div class="form-label">KYC Status</div><span class="status-pill completed">Verified</span></div>
+        <div><div class="form-label">Account Status</div><span class="status-pill active">Active</span></div>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;flex-direction:column;gap:var(--sp-2)">
+        <button class="btn btn-outline w-full" style="justify-content:center">Adjust Balance</button>
+        <button class="btn btn-outline w-full" style="justify-content:center">Reset Password</button>
+        <button class="reject-btn w-full" style="justify-content:center;padding:11px;border-radius:var(--r-md)">Suspend Account</button>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('userModal')">Close</button><button class="btn btn-primary">Save Changes</button></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

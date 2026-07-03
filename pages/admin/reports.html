@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reports – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><span class="admin-badge">Admin</span></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link active"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div><div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div></a></div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><div class="topbar-search"><span style="color:var(--text-muted)">🔍</span><input type="search" placeholder="Search reports…"/></div></div>
+      <div class="topbar-actions"><button class="btn btn-outline btn-sm">⬇ Export CSV</button></div>
+    </div>
+
+    <div class="dash-content">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-4)">
+        <div><h1 class="dash-page-title">Reports & Analytics</h1><p class="dash-page-sub">Platform-wide performance metrics</p></div>
+        <select class="filter-select"><option>Last 6 Months</option><option>Last 30 Days</option><option>Last 12 Months</option><option>All Time</option></select>
+      </div>
+
+      <div class="report-grid" style="margin-top:var(--sp-6)">
+        <div class="report-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">Revenue Trend</div><div class="chart-card-sub">Platform net revenue</div></div></div>
+          <div style="height:240px"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="report-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">User Acquisition</div><div class="chart-card-sub">New vs verified accounts</div></div></div>
+          <div style="height:240px"><canvas id="userGrowthChart"></canvas></div>
+        </div>
+        <div class="report-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">Investment Activity</div><div class="chart-card-sub">By plan tier</div></div></div>
+          <div style="height:200px"><canvas id="allocationChart"></canvas></div>
+          <div class="allocation-list">
+            <div class="allocation-item"><span class="alloc-dot" style="background:#1B6FE8"></span><span class="alloc-label">Starter</span><span class="alloc-pct">35%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#00D4AA"></span><span class="alloc-label">Growth</span><span class="alloc-pct">30%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#F5C842"></span><span class="alloc-label">Premium</span><span class="alloc-pct">15%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#8B5CF6"></span><span class="alloc-label">Elite</span><span class="alloc-pct">12%</span></div>
+          </div>
+        </div>
+        <div class="report-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">Referral Earnings Paid</div><div class="chart-card-sub">Monthly commission payouts</div></div></div>
+          <div style="height:200px"><canvas id="earningsChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top:var(--sp-6)">
+        <div class="table-header"><div class="chart-card-title">Summary Metrics</div></div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Metric</th><th>This Month</th><th>Last Month</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600">Total Revenue</td><td>$148,200</td><td>$115,400</td><td><span style="color:var(--success-500);font-weight:600">↑ 28.4%</span></td></tr>
+              <tr><td style="font-weight:600">Total Deposits</td><td>$1,950,000</td><td>$1,550,000</td><td><span style="color:var(--success-500);font-weight:600">↑ 25.8%</span></td></tr>
+              <tr><td style="font-weight:600">Total Withdrawals</td><td>$470,000</td><td>$400,000</td><td><span style="color:var(--success-500);font-weight:600">↑ 17.5%</span></td></tr>
+              <tr><td style="font-weight:600">New Users</td><td>820</td><td>590</td><td><span style="color:var(--success-500);font-weight:600">↑ 39.0%</span></td></tr>
+              <tr><td style="font-weight:600">Referral Payouts</td><td>$84,200</td><td>$71,300</td><td><span style="color:var(--success-500);font-weight:600">↑ 18.1%</span></td></tr>
+              <tr><td style="font-weight:600">Avg. Investment Size</td><td>$3,940</td><td>$3,610</td><td><span style="color:var(--success-500);font-weight:600">↑ 9.1%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Support Tickets – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><span class="admin-badge">Admin</span></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link active"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div><div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div></a></div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><div class="topbar-search"><span style="color:var(--text-muted)">🔍</span><input type="search" placeholder="Search tickets…"/></div></div>
+      <div class="topbar-actions"><a href="settings.html" class="topbar-icon-btn">⚙️</a></div>
+    </div>
+
+    <div class="dash-content">
+      <h1 class="dash-page-title">Support Tickets</h1>
+      <p class="dash-page-sub">9 open tickets · Avg. response time 2.3h</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card blue"><div class="kpi-icon">📬</div><div class="kpi-label">Open</div><div class="kpi-value">9</div></div>
+        <div class="kpi-card gold"><div class="kpi-icon">⏳</div><div class="kpi-label">In Progress</div><div class="kpi-value">4</div></div>
+        <div class="kpi-card green"><div class="kpi-icon">✅</div><div class="kpi-label">Resolved Today</div><div class="kpi-value">12</div></div>
+        <div class="kpi-card teal"><div class="kpi-icon">⭐</div><div class="kpi-label">CSAT Score</div><div class="kpi-value">4.8</div></div>
+      </div>
+
+      <div class="table-card" style="margin-top:var(--sp-4)">
+        <div class="table-header">
+          <div class="chart-card-title">All Tickets</div>
+          <select class="filter-select"><option>All Priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+        </div>
+        <div>
+          <div class="ticket-row">
+            <div class="ticket-icon" style="background:rgba(239,68,68,0.15)">🔴</div>
+            <div class="ticket-meta"><div class="ticket-subject">Withdrawal stuck in "processing" for 3 days</div><div class="ticket-preview">Maria Kovacs · #TK-8821 · High Priority</div></div>
+            <div class="ticket-time">12 min ago</div>
+          </div>
+          <div class="ticket-row">
+            <div class="ticket-icon" style="background:rgba(245,158,11,0.15)">🟡</div>
+            <div class="ticket-meta"><div class="ticket-subject">Unable to upload KYC document — file too large</div><div class="ticket-preview">Tom Walsh · #TK-8820 · Medium Priority</div></div>
+            <div class="ticket-time">38 min ago</div>
+          </div>
+          <div class="ticket-row">
+            <div class="ticket-icon" style="background:rgba(245,158,11,0.15)">🟡</div>
+            <div class="ticket-meta"><div class="ticket-subject">Question about referral commission calculation</div><div class="ticket-preview">David Okafor · #TK-8819 · Medium Priority</div></div>
+            <div class="ticket-time">1h ago</div>
+          </div>
+          <div class="ticket-row">
+            <div class="ticket-icon" style="background:rgba(34,197,94,0.15)">🟢</div>
+            <div class="ticket-meta"><div class="ticket-subject">How do I change my registered email address?</div><div class="ticket-preview">Li Chen · #TK-8818 · Low Priority</div></div>
+            <div class="ticket-time">2h ago</div>
+          </div>
+          <div class="ticket-row">
+            <div class="ticket-icon" style="background:rgba(239,68,68,0.15)">🔴</div>
+            <div class="ticket-meta"><div class="ticket-subject">Suspicious login alert — was not me</div><div class="ticket-preview">Sara Khan · #TK-8817 · High Priority</div></div>
+            <div class="ticket-time">3h ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

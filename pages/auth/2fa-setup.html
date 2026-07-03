@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Set Up Two-Factor Authentication – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/auth.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="auth-layout">
+  <div class="auth-panel">
+    <div class="auth-nav">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span style="color:var(--accent-500)">Invest</span></span></a>
+      <a href="../dashboard/security-settings.html" class="btn btn-outline btn-sm">Skip for now</a>
+    </div>
+    <div class="auth-form-wrap" style="text-align:center;max-width:440px">
+      <div class="section-eyebrow" style="justify-content:center">Step 2 of 2</div>
+      <h1 class="auth-title">Secure Your Account</h1>
+      <p style="color:var(--text-secondary);margin-bottom:var(--sp-8)">Scan this QR code with Google Authenticator, Authy, or any TOTP app to enable two-factor authentication.</p>
+
+      <div class="qr-wrap">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <rect width="180" height="180" fill="white"/>
+          <g fill="#050B18">
+            <rect x="10" y="10" width="40" height="40"/><rect x="20" y="20" width="20" height="20" fill="white"/><rect x="26" y="26" width="8" height="8"/>
+            <rect x="130" y="10" width="40" height="40"/><rect x="140" y="20" width="20" height="20" fill="white"/><rect x="146" y="26" width="8" height="8"/>
+            <rect x="10" y="130" width="40" height="40"/><rect x="20" y="140" width="20" height="20" fill="white"/><rect x="26" y="146" width="8" height="8"/>
+            <rect x="60" y="10" width="8" height="8"/><rect x="76" y="10" width="8" height="8"/><rect x="92" y="18" width="8" height="8"/><rect x="108" y="10" width="8" height="8"/>
+            <rect x="60" y="26" width="8" height="8"/><rect x="84" y="34" width="8" height="8"/><rect x="100" y="34" width="8" height="8"/><rect x="116" y="26" width="8" height="8"/>
+            <rect x="68" y="50" width="8" height="8"/><rect x="92" y="50" width="8" height="8"/><rect x="108" y="58" width="8" height="8"/>
+            <rect x="10" y="68" width="8" height="8"/><rect x="34" y="68" width="8" height="8"/><rect x="60" y="68" width="8" height="8"/><rect x="84" y="68" width="8" height="8"/><rect x="108" y="68" width="8" height="8"/><rect x="130" y="68" width="8" height="8"/><rect x="154" y="68" width="8" height="8"/>
+            <rect x="18" y="84" width="8" height="8"/><rect x="50" y="92" width="8" height="8"/><rect x="76" y="84" width="8" height="8"/><rect x="100" y="92" width="8" height="8"/><rect x="124" y="84" width="8" height="8"/><rect x="146" y="92" width="8" height="8"/>
+            <rect x="60" y="108" width="8" height="8"/><rect x="84" y="116" width="8" height="8"/><rect x="108" y="108" width="8" height="8"/><rect x="130" y="116" width="8" height="8"/><rect x="154" y="108" width="8" height="8"/>
+            <rect x="68" y="130" width="8" height="8"/><rect x="92" y="138" width="8" height="8"/><rect x="116" y="130" width="8" height="8"/><rect x="140" y="146" width="8" height="8"/><rect x="160" y="130" width="8" height="8"/>
+            <rect x="60" y="154" width="8" height="8"/><rect x="84" y="160" width="8" height="8"/><rect x="108" y="154" width="8" height="8"/><rect x="130" y="160" width="8" height="8"/><rect x="154" y="154" width="8" height="8"/>
+          </g>
+        </svg>
+      </div>
+
+      <p style="font-size:var(--text-xs);color:var(--text-muted);margin:var(--sp-4) 0">Or enter this code manually:</p>
+      <div style="display:flex;align-items:center;gap:var(--sp-2);justify-content:center;margin-bottom:var(--sp-8)">
+        <code style="background:var(--bg-elevated);border:1px solid var(--border-default);padding:8px 16px;border-radius:var(--r-sm);font-size:var(--text-sm);letter-spacing:0.05em">JBSW Y3DP EHPK 3PXP</code>
+        <button class="btn btn-ghost btn-sm" onclick="copyToClipboard('JBSWY3DPEHPK3PXP', this)">Copy</button>
+      </div>
+
+      <form id="setup2fa" novalidate>
+        <p class="form-label" style="margin-bottom:var(--sp-3);text-align:center">Enter the 6-digit code from your app</p>
+        <div class="otp-inputs" style="margin-bottom:var(--sp-8)">
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+          <input type="text" class="otp-input" maxlength="1" inputmode="numeric"/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-full" style="justify-content:center">Enable 2FA</button>
+      </form>
+    </div>
+  </div>
+  <div class="auth-visual"><div class="auth-visual-bg"></div><div class="auth-visual-content"><div style="font-size:64px;margin-bottom:var(--sp-6)">🔐</div><h2>Double Your<br/>Account Security</h2><p>2FA adds a critical layer of protection, reducing the risk of unauthorized access even if your password is compromised.</p></div></div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script>
+document.getElementById('setup2fa').addEventListener('submit', function(e) {
+  e.preventDefault();
+  this.querySelector('[type=submit]').textContent = 'Verifying…';
+  setTimeout(() => { window.location.href = '../dashboard/overview.html'; }, 1000);
+});
+</script>
+</body>
+</html>

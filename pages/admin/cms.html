@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Blog CMS – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><span class="admin-badge">Admin</span></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link active"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div><div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div></a></div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><div class="topbar-search"><span style="color:var(--text-muted)">🔍</span><input type="search" placeholder="Search posts…"/></div></div>
+      <div class="topbar-actions"><a href="settings.html" class="topbar-icon-btn">⚙️</a></div>
+    </div>
+
+    <div class="dash-content">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-4)">
+        <div><h1 class="dash-page-title">Blog CMS</h1><p class="dash-page-sub">Create and manage published content</p></div>
+        <button class="btn btn-primary">+ New Post</button>
+      </div>
+
+      <div class="cms-layout" style="margin-top:var(--sp-6)">
+        <div class="cms-editor">
+          <div class="cms-toolbar">
+            <button class="cms-tool-btn" style="font-weight:700">B</button>
+            <button class="cms-tool-btn" style="font-style:italic">I</button>
+            <button class="cms-tool-btn" style="text-decoration:underline">U</button>
+            <span style="width:1px;background:var(--border-default);margin:0 4px"></span>
+            <button class="cms-tool-btn">H1</button>
+            <button class="cms-tool-btn">H2</button>
+            <span style="width:1px;background:var(--border-default);margin:0 4px"></span>
+            <button class="cms-tool-btn">🔗 Link</button>
+            <button class="cms-tool-btn">🖼️ Image</button>
+            <button class="cms-tool-btn">" Quote</button>
+            <button class="cms-tool-btn">≡ List</button>
+          </div>
+          <input class="form-input" placeholder="Post title…" style="border:none;border-bottom:1px solid var(--border-subtle);border-radius:0;font-size:var(--text-2xl);font-weight:700;padding:var(--sp-6)" value="5 Strategies for Diversifying Across Investment Plans"/>
+          <textarea class="cms-textarea" placeholder="Start writing your post...">Diversification is the cornerstone of sound portfolio management. Rather than committing all capital to a single plan tier, experienced investors spread allocations across multiple tiers to balance risk and reward.
+
+In this guide, we explore five proven strategies for diversifying your CenturyInvest portfolio across Starter, Growth, Premium, and Elite plans...</textarea>
+        </div>
+        <div class="cms-sidebar-panel">
+          <div class="cms-sidebar-section">
+            <h4>Publish</h4>
+            <select class="filter-select w-full" style="margin-bottom:var(--sp-3)"><option>Draft</option><option selected>Published</option><option>Scheduled</option></select>
+            <button class="btn btn-primary w-full" style="justify-content:center">Update Post</button>
+          </div>
+          <div class="cms-sidebar-section">
+            <h4>Category</h4>
+            <select class="filter-select w-full"><option>Strategy</option><option>Beginner Guide</option><option>Market Analysis</option><option>Security</option></select>
+          </div>
+          <div class="cms-sidebar-section">
+            <h4>Featured Image</h4>
+            <div style="height:100px;background:var(--bg-elevated);border:1px dashed var(--border-default);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:var(--text-xs);cursor:pointer">Click to upload</div>
+          </div>
+          <div class="cms-sidebar-section" style="border-bottom:none">
+            <h4>SEO</h4>
+            <div class="form-group" style="margin-bottom:var(--sp-3)"><label class="form-label">Meta Title</label><input class="form-input" value="5 Strategies for Portfolio Diversification"/></div>
+            <div class="form-group"><label class="form-label">Meta Description</label><textarea class="form-input" rows="3">Learn how to balance risk and reward by diversifying across CenturyInvest's four plan tiers.</textarea></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top:var(--sp-6)">
+        <div class="table-header"><div class="chart-card-title">All Posts</div></div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Published</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600">5 Strategies for Diversifying Across Plans</td><td>Strategy</td><td><span class="status-pill completed">Published</span></td><td>4,210</td><td style="color:var(--text-muted);font-size:var(--text-xs)">Jun 20, 2025</td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+              <tr><td style="font-weight:600">Investing 101: Getting Started</td><td>Beginner Guide</td><td><span class="status-pill completed">Published</span></td><td>9,840</td><td style="color:var(--text-muted);font-size:var(--text-xs)">Jun 10, 2025</td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+              <tr><td style="font-weight:600">Q3 Crypto Market Outlook</td><td>Market Analysis</td><td><span class="status-pill pending">Draft</span></td><td>—</td><td style="color:var(--text-muted);font-size:var(--text-xs)">—</td><td><button class="btn btn-ghost btn-sm">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

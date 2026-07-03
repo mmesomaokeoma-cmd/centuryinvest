@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Overview – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+      <span class="admin-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link active"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="../auth/login.html" class="sidebar-user">
+        <div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div>
+        <div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div>
+      </a>
+    </div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)">
+        <button class="topbar-icon-btn" data-sidebar-toggle aria-label="Toggle sidebar">☰</button>
+        <div class="topbar-search"><span style="color:var(--text-muted);font-size:16px">🔍</span><input type="search" placeholder="Search users, transactions…" aria-label="Search"/></div>
+      </div>
+      <div class="topbar-actions">
+        <a href="deposits.html" class="topbar-icon-btn" aria-label="Pending deposits"><span>💳</span><span class="notif-dot"></span></a>
+        <a href="#" class="topbar-icon-btn" aria-label="Notifications"><span>🔔</span><span class="notif-dot"></span></a>
+        <a href="settings.html" class="topbar-icon-btn" aria-label="Settings">⚙️</a>
+      </div>
+    </div>
+
+    <div class="dash-content">
+      <h1 class="dash-page-title">Admin Overview</h1>
+      <p class="dash-page-sub">Platform performance and pending actions · June 29, 2025</p>
+
+      <div class="admin-kpi-grid">
+        <div class="kpi-card blue"><div class="kpi-icon">👥</div><div class="kpi-label">Total Users</div><div class="kpi-value">48,392</div><div class="kpi-change up">↑ 820 this week</div></div>
+        <div class="kpi-card teal"><div class="kpi-icon">💰</div><div class="kpi-label">AUM</div><div class="kpi-value">$2.4B</div><div class="kpi-change up">↑ 5.1%</div></div>
+        <div class="kpi-card gold"><div class="kpi-icon">💳</div><div class="kpi-label">Pending Deposits</div><div class="kpi-value">12</div><div class="kpi-change up">$184,200 total</div></div>
+        <div class="kpi-card green"><div class="kpi-icon">🏦</div><div class="kpi-label">Pending Withdrawals</div><div class="kpi-value">7</div><div class="kpi-change up">$92,840 total</div></div>
+        <div class="kpi-card blue"><div class="kpi-icon">🪪</div><div class="kpi-label">KYC Pending</div><div class="kpi-value">5</div><div class="kpi-change up">Avg. 4h review</div></div>
+        <div class="kpi-card teal"><div class="kpi-icon">💬</div><div class="kpi-label">Open Tickets</div><div class="kpi-value">9</div><div class="kpi-change down">↓ 3 vs yesterday</div></div>
+      </div>
+
+      <div class="admin-charts">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div><div class="chart-card-title">Revenue & Flow</div><div class="chart-card-sub">Last 6 months</div></div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#1B6FE8"></span>Revenue</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#00D4AA"></span>Deposits</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#EF4444"></span>Withdrawals</span>
+            </div>
+          </div>
+          <div style="height:260px"><canvas id="revenueChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">Plan Distribution</div><div class="chart-card-sub">By AUM share</div></div></div>
+          <div style="height:160px"><canvas id="allocationChart"></canvas></div>
+          <div class="allocation-list">
+            <div class="allocation-item"><span class="alloc-dot" style="background:#1B6FE8"></span><span class="alloc-label">Starter</span><span class="alloc-pct">35%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#00D4AA"></span><span class="alloc-label">Growth</span><span class="alloc-pct">30%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#F5C842"></span><span class="alloc-label">Premium</span><span class="alloc-pct">15%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#8B5CF6"></span><span class="alloc-label">Elite</span><span class="alloc-pct">12%</span></div>
+            <div class="allocation-item"><span class="alloc-dot" style="background:#4A5568"></span><span class="alloc-label">Cash</span><span class="alloc-pct">8%</span></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div><div class="chart-card-title">User Growth</div><div class="chart-card-sub">New vs verified</div></div></div>
+          <div style="height:260px"><canvas id="userGrowthChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top:var(--sp-4)">
+        <div class="table-header">
+          <div><div class="chart-card-title">Pending Deposits Requiring Review</div><div class="chart-card-sub">Approve or reject incoming funds</div></div>
+          <a href="deposits.html" class="btn btn-outline btn-sm">View All</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Submitted</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px">MK</div><span>Maria Kovacs</span></div></td><td style="font-weight:600">$5,000</td><td>USDT TRC20</td><td>2h ago</td><td><button class="approve-btn" onclick="this.closest('tr').style.opacity=.4">Approve</button> <button class="reject-btn">Reject</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#F5C842,#E8834A)">DO</div><span>David Okafor</span></div></td><td style="font-weight:600">$12,500</td><td>Bank Wire</td><td>4h ago</td><td><button class="approve-btn">Approve</button> <button class="reject-btn">Reject</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#8B5CF6,#1B6FE8)">LC</div><span>Li Chen</span></div></td><td style="font-weight:600">$2,200</td><td>BTC</td><td>6h ago</td><td><button class="approve-btn">Approve</button> <button class="reject-btn">Reject</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Careers – CenturyInvest</title>
+<meta name="description" content="Join CenturyInvest. Explore open roles in engineering, trading, compliance, and customer success."/>
+<link rel="stylesheet" href="../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../assets/css/nav.css"/>
+<link rel="stylesheet" href="../assets/css/home.css"/>
+  <link rel="stylesheet" href="../assets/css/mobile.css"/>
+<style>
+.jobs-list{display:flex;flex-direction:column;gap:var(--sp-3);max-width:840px;margin-inline:auto}
+.job-row{display:flex;align-items:center;justify-content:space-between;padding:var(--sp-6);background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-xl);transition:all var(--transition-base);flex-wrap:wrap;gap:var(--sp-4)}
+.job-row:hover{border-color:var(--border-default);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.job-meta{display:flex;gap:var(--sp-3);margin-top:var(--sp-2);flex-wrap:wrap}
+.value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-6)}
+.value-card{text-align:center;padding:var(--sp-6)}
+.value-icon{font-size:36px;margin-bottom:var(--sp-3)}
+@media(max-width:1023px){.value-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.value-grid{grid-template-columns:1fr}}
+@media(max-width:767px){.value-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ticker-bar"><div class="ticker-inner"></div></div>
+<header class="navbar"><div class="container"><nav class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+  <ul class="nav-menu"><li><a href="plans.html" class="nav-link">Plans</a></li><li><a href="markets.html" class="nav-link">Markets</a></li><li><a href="about.html" class="nav-link">About</a></li><li><a href="careers.html" class="nav-link active">Careers</a></li><li><a href="contact.html" class="nav-link">Contact</a></li></ul>
+  <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost hide-mobile">Log In</a><a href="auth/signup.html" class="btn btn-primary">Get Started</a><button class="nav-toggle"><span></span><span></span><span></span></button></div>
+</nav></div></header>
+<nav class="mobile-nav"><div class="mobile-nav-header"><a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><button class="mobile-nav-close" style="font-size:24px;color:var(--text-muted);cursor:pointer;background:none;border:none">✕</button></div><div class="mobile-nav-links"><a href="plans.html" class="mobile-nav-link">Plans →</a><a href="markets.html" class="mobile-nav-link">Markets →</a><a href="about.html" class="mobile-nav-link">About →</a><a href="careers.html" class="mobile-nav-link">Careers →</a><a href="contact.html" class="mobile-nav-link">Contact →</a></div><div class="mobile-nav-actions"><a href="auth/login.html" class="btn btn-outline w-full" style="justify-content:center">Log In</a><a href="auth/signup.html" class="btn btn-primary w-full" style="justify-content:center">Get Started</a></div></nav>
+
+<main>
+<section class="section" style="padding-top:var(--sp-24);text-align:center">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-eyebrow" style="justify-content:center">We're Hiring</div>
+      <h1 class="section-title" style="font-size:clamp(36px,5vw,64px)">Build the Future<br/>of <span class="text-gradient-blue">Digital Investing</span></h1>
+      <p class="section-sub" style="max-width:560px;margin-inline:auto">We're a remote-first team of 120+ engineers, traders, and operators across 30 countries. Join us in democratizing access to institutional-grade returns.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="value-grid" data-reveal>
+      <div class="value-card"><div class="value-icon">🌍</div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--sp-2)">Remote First</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Work from anywhere. We've been distributed since day one.</p></div>
+      <div class="value-card"><div class="value-icon">💰</div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--sp-2)">Competitive Equity</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Every employee owns a piece of what we're building.</p></div>
+      <div class="value-card"><div class="value-icon">📚</div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--sp-2)">Learning Budget</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">$2,000/year for courses, books, and conferences.</p></div>
+      <div class="value-card"><div class="value-icon">🏖️</div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:var(--sp-2)">Unlimited PTO</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">We trust you to manage your own time and energy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-surface);border-block:1px solid var(--border-subtle)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--sp-12)" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center">Open Roles</div>
+      <h2 class="section-title">Current Openings</h2>
+    </div>
+    <div class="jobs-list" data-reveal>
+      <div class="job-row">
+        <div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:4px">Senior Quantitative Trader</h3><div class="job-meta"><span class="badge badge-blue">Engineering</span><span class="badge badge-teal">Remote</span><span class="badge" style="background:var(--bg-elevated);color:var(--text-muted)">Full-time</span></div></div>
+        <a href="contact.html" class="btn btn-outline btn-sm">Apply →</a>
+      </div>
+      <div class="job-row">
+        <div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:4px">Backend Engineer (Node.js)</h3><div class="job-meta"><span class="badge badge-blue">Engineering</span><span class="badge badge-teal">Remote</span><span class="badge" style="background:var(--bg-elevated);color:var(--text-muted)">Full-time</span></div></div>
+        <a href="contact.html" class="btn btn-outline btn-sm">Apply →</a>
+      </div>
+      <div class="job-row">
+        <div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:4px">Compliance & AML Officer</h3><div class="job-meta"><span class="badge badge-gold">Legal</span><span class="badge badge-teal">Remote</span><span class="badge" style="background:var(--bg-elevated);color:var(--text-muted)">Full-time</span></div></div>
+        <a href="contact.html" class="btn btn-outline btn-sm">Apply →</a>
+      </div>
+      <div class="job-row">
+        <div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:4px">Customer Success Manager</h3><div class="job-meta"><span class="badge badge-green">Support</span><span class="badge badge-teal">Remote</span><span class="badge" style="background:var(--bg-elevated);color:var(--text-muted)">Full-time</span></div></div>
+        <a href="contact.html" class="btn btn-outline btn-sm">Apply →</a>
+      </div>
+      <div class="job-row">
+        <div><h3 style="font-size:var(--text-lg);font-weight:700;margin-bottom:4px">Product Designer</h3><div class="job-meta"><span class="badge badge-blue">Design</span><span class="badge badge-teal">Remote</span><span class="badge" style="background:var(--bg-elevated);color:var(--text-muted)">Contract</span></div></div>
+        <a href="contact.html" class="btn btn-outline btn-sm">Apply →</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:var(--sp-8);color:var(--text-muted);font-size:var(--text-sm)">Don't see your role? <a href="contact.html" style="color:var(--primary-400)">Reach out anyway</a> — we're always looking for great people.</p>
+  </div>
+</section>
+
+<section class="section"><div class="container"><div class="cta-banner" data-reveal><div class="cta-banner-content"><h2>Ready to Make an Impact?</h2><p>Join a team building the future of accessible wealth creation.</p><a href="contact.html" class="btn" style="background:white;color:var(--primary-600);font-weight:700;padding:14px 32px;border-radius:var(--r-lg)">View Open Positions</a></div></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-grid">
+<div class="footer-brand"><a href="../index.html" class="nav-logo" style="margin-bottom:var(--sp-3);display:inline-flex"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><p>Institutional-grade investment strategies for every investor.</p></div>
+<div class="footer-col"><h4>Invest</h4><div class="footer-links"><a href="plans.html" class="footer-link">Investment Plans</a><a href="markets.html" class="footer-link">Markets</a></div></div>
+<div class="footer-col"><h4>Company</h4><div class="footer-links"><a href="about.html" class="footer-link">About</a><a href="careers.html" class="footer-link">Careers</a><a href="contact.html" class="footer-link">Contact</a></div></div>
+<div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="resources.html" class="footer-link">Learning Center</a><a href="blog.html" class="footer-link">Blog</a><a href="faq.html" class="footer-link">FAQ</a></div></div>
+<div class="footer-col"><h4>Legal</h4><div class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></div></div>
+</div></div><div class="footer-bottom"><p>© 2025 CenturyInvest Ltd. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></div></footer>
+<div class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

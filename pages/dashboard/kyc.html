@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KYC Verify – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">🏠</span> Dashboard</a>
+      <a href="portfolio.html" class="sidebar-link"><span class="icon">📊</span> Portfolio</a>
+      <a href="investments.html" class="sidebar-link"><span class="icon">💹</span> Investments</a>
+      <p class="sidebar-section">Finance</p>
+      <a href="deposits.html" class="sidebar-link"><span class="icon">💳</span> Deposits</a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals</a>
+      <a href="transactions.html" class="sidebar-link"><span class="icon">📋</span> Transactions</a>
+      <p class="sidebar-section">Account</p>
+      <a href="notifications.html" class="sidebar-link"><span class="icon">🔔</span> Notifications <span class="sidebar-badge">3</span></a>
+      <a href="referrals.html" class="sidebar-link"><span class="icon">🤝</span> Referrals</a>
+      <a href="kyc.html" class="sidebar-link active"><span class="icon">🪪</span> KYC Verify</a>
+      <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      <a href="security-settings.html" class="sidebar-link"><span class="icon">🔐</span> Security</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar">JS</div><div><div class="user-name">James Smith</div><div class="user-email">james@email.com</div></div></a></div>
+  </aside>
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><h1 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary)">KYC Verification</h1></div>
+      <div class="topbar-actions"><a href="deposits.html" class="btn btn-primary btn-sm">+ Deposit</a><a href="notifications.html" class="topbar-icon-btn">🔔<span class="notif-dot"></span></a><a href="profile.html" class="topbar-icon-btn">👤</a></div>
+    </div>
+    <div class="dash-content">
+<div style="margin-bottom:var(--sp-6)"><h1 class="dash-page-title">KYC Verification</h1><p class="dash-page-sub">Complete identity verification to unlock full withdrawal limits</p></div>
+<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:var(--r-xl);padding:var(--sp-5);display:flex;align-items:center;gap:var(--sp-4);margin-bottom:var(--sp-6)"><span style="font-size:28px">⚠️</span><div><div style="font-weight:700;color:var(--warning-500)">KYC Verification Pending</div><div style="font-size:var(--text-sm);color:var(--text-secondary)">Complete KYC to withdraw more than $5,000 and access Premium/Elite plans. Verification typically takes under 24 hours.</div></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6)" class="kyc-grid">
+  <div>
+    <h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-4)">Verification Steps</h3>
+    <div class="kyc-steps">
+      <div class="kyc-step completed"><div class="kyc-step-num">✓</div><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">Email Verified</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Completed on signup</div></div></div>
+      <div class="kyc-step active"><div class="kyc-step-num">2</div><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">Government ID</div><div style="font-size:var(--text-xs);color:var(--text-secondary)">Upload passport, ID card, or driving licence</div></div></div>
+      <div class="kyc-step pending"><div class="kyc-step-num">3</div><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-muted)">Proof of Address</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Utility bill or bank statement, max 3 months old</div></div></div>
+      <div class="kyc-step pending"><div class="kyc-step-num">4</div><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-muted)">Selfie Verification</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Take a live selfie with your ID</div></div></div>
+      <div class="kyc-step pending"><div class="kyc-step-num">5</div><div><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-muted)">Admin Review</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Typically completed within 24 hours</div></div></div>
+    </div>
+  </div>
+  <div>
+    <h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-4)">Upload Government ID</h3>
+    <div class="chart-card">
+      <div style="display:flex;flex-direction:column;gap:var(--sp-4)">
+        <div class="form-group"><label class="form-label">Document Type</label><select class="form-input"><option>Passport</option><option>National ID Card</option><option>Driving Licence</option></select></div>
+        <div style="border:2px dashed var(--border-default);border-radius:var(--r-lg);padding:var(--sp-8);text-align:center;cursor:pointer;transition:all var(--transition-fast)" onmouseover="this.style.borderColor='var(--primary-500)'" onmouseout="this.style.borderColor='var(--border-default)'">
+          <div style="font-size:48px;margin-bottom:var(--sp-3)">📄</div>
+          <div style="font-weight:600;color:var(--text-primary);margin-bottom:var(--sp-2)">Drop file here or click to upload</div>
+          <div style="font-size:var(--text-xs);color:var(--text-muted)">JPG, PNG or PDF · Max 10MB · Front and back</div>
+          <input type="file" style="display:none" accept="image/*,.pdf"/>
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center">Submit for Verification →</button>
+      </div>
+    </div>
+    <div style="margin-top:var(--sp-4);padding:var(--sp-4);background:var(--bg-elevated);border-radius:var(--r-md)">
+      <div style="font-size:var(--text-xs);font-weight:700;color:var(--text-secondary);margin-bottom:var(--sp-3)">WHAT YOU UNLOCK WITH KYC</div>
+      <div style="display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--text-sm);color:var(--text-secondary)"><span style="color:var(--success-500)">✓ Unlimited withdrawals (remove $5K limit)</span><span style="color:var(--success-500)">✓ Premium &amp; Elite plan access</span><span style="color:var(--success-500)">✓ Priority customer support</span><span style="color:var(--success-500)">✓ Higher daily withdrawal limits</span></div>
+    </div>
+  </div>
+</div>
+<style>.kyc-grid{grid-template-columns:1fr 1fr}@media(max-width:767px){.kyc-grid{grid-template-columns:1fr}}</style></div>
+  </div>
+</div>
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify Email – CenturyInvest</title>
+  <link rel="stylesheet" href="../../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../../assets/css/auth.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="auth-layout">
+  <div class="auth-panel">
+    <div class="auth-nav">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span style="color:var(--accent-500)">Invest</span></span></a>
+    </div>
+    <div class="auth-form-wrap" style="text-align:center">
+      <div style="font-size:64px;margin-bottom:var(--sp-4)">📬</div>
+      <h1 class="auth-title">Verify Your Email</h1>
+      <p style="color:var(--text-secondary);margin-bottom:var(--sp-8)">We sent a 6-digit code to your email address. Enter it below to activate your account.</p>
+      <div class="otp-inputs" style="margin-bottom:var(--sp-8)">
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 1"/>
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 2"/>
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 3"/>
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 4"/>
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 5"/>
+        <input type="text" class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" aria-label="Digit 6"/>
+      </div>
+      <button class="btn btn-primary btn-lg w-full" id="verifyBtn" style="justify-content:center" onclick="verify()">Verify Email</button>
+      <p style="margin-top:var(--sp-6);font-size:var(--text-sm);color:var(--text-muted)">Didn't receive it? <button style="background:none;border:none;color:var(--primary-400);cursor:pointer;font-size:inherit;font-family:inherit" onclick="resend()">Resend code</button></p>
+    </div>
+  </div>
+  <div class="auth-visual"><div class="auth-visual-bg"></div><div class="auth-visual-content"><div style="font-size:64px;margin-bottom:var(--sp-6)">✉️</div><h2>One Step Away</h2><p>Email verification ensures only you can access your account and helps us comply with financial regulations.</p></div></div>
+</div>
+<script src="../../assets/js/main.js"></script>
+<script>
+function verify() {
+  const code = [...document.querySelectorAll('.otp-input')].map(i=>i.value).join('');
+  if (code.length === 6) {
+    document.getElementById('verifyBtn').textContent = 'Verifying…';
+    setTimeout(()=>{ window.location.href='../dashboard/overview.html'; }, 1000);
+  }
+}
+function resend() { window.showToast && window.showToast({message:'Verification code resent!',type:'success'}); }
+</script>
+</body>
+</html>

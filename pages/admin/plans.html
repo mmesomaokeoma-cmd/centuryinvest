@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plan Management – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)">
+      <a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+      <span class="admin-badge">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link active"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div><div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div></a></div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><div class="topbar-search"><span style="color:var(--text-muted)">🔍</span><input type="search" placeholder="Search plans…"/></div></div>
+      <div class="topbar-actions"><a href="settings.html" class="topbar-icon-btn">⚙️</a></div>
+    </div>
+
+    <div class="dash-content">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-4)">
+        <div><h1 class="dash-page-title">Investment Plans</h1><p class="dash-page-sub">Manage tiers, rates, and limits</p></div>
+        <button class="btn btn-primary" onclick="openModal('planModal')">+ Create Plan</button>
+      </div>
+
+      <div class="table-card" style="margin-top:var(--sp-6)">
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Plan</th><th>Daily ROI</th><th>Duration</th><th>Min</th><th>Max</th><th>Active Investors</th><th>AUM</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div class="tx-type"><div class="tx-icon" style="background:rgba(27,111,232,0.1)">🌱</div><span style="font-weight:600">Starter</span></div></td><td>1.8%</td><td>30 days</td><td>$100</td><td>$999</td><td>18,420</td><td>$840M</td><td><span class="status-pill completed">Live</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('planModal')">Edit</button></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon" style="background:rgba(0,212,170,0.1)">📈</div><span style="font-weight:600">Growth</span></div></td><td>2.8%</td><td>60 days</td><td>$1,000</td><td>$4,999</td><td>14,210</td><td>$720M</td><td><span class="status-pill completed">Live</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('planModal')">Edit</button></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon" style="background:rgba(245,200,66,0.1)">💎</div><span style="font-weight:600">Premium</span></div></td><td>4.2%</td><td>90 days</td><td>$5,000</td><td>$24,999</td><td>9,840</td><td>$480M</td><td><span class="status-pill completed">Live</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('planModal')">Edit</button></td></tr>
+              <tr><td><div class="tx-type"><div class="tx-icon" style="background:rgba(139,92,246,0.1)">👑</div><span style="font-weight:600">Elite</span></div></td><td>6.0%</td><td>120 days</td><td>$25,000</td><td>∞</td><td>3,120</td><td>$384M</td><td><span class="status-pill completed">Live</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('planModal')">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="planModal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Edit Plan</span><span class="modal-close" onclick="closeModal('planModal')">✕</span></div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:var(--sp-4)"><label class="form-label">Plan Name</label><input class="form-input" value="Growth"/></div>
+      <div class="form-row" style="margin-bottom:var(--sp-4)">
+        <div class="form-group"><label class="form-label">Daily ROI (%)</label><input class="form-input" type="number" value="2.8" step="0.1"/></div>
+        <div class="form-group"><label class="form-label">Duration (days)</label><input class="form-input" type="number" value="60"/></div>
+      </div>
+      <div class="form-row" style="margin-bottom:var(--sp-4)">
+        <div class="form-group"><label class="form-label">Min Deposit ($)</label><input class="form-input" type="number" value="1000"/></div>
+        <div class="form-group"><label class="form-label">Max Deposit ($)</label><input class="form-input" type="number" value="4999"/></div>
+      </div>
+      <div class="form-group"><label class="form-label">Referral Commission (%)</label><input class="form-input" type="number" value="5"/></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('planModal')">Cancel</button><button class="btn btn-primary">Save Plan</button></div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>

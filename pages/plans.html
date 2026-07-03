@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Investment Plans – CenturyInvest</title>
+  <meta name="description" content="Choose from four professional investment plans with daily ROI from 1.8% to 6.0%. Start with as little as $100."/>
+  <link rel="stylesheet" href="../assets/css/design-system.css"/>
+  <link rel="stylesheet" href="../assets/css/nav.css"/>
+  <link rel="stylesheet" href="../assets/css/home.css"/>
+  <link rel="stylesheet" href="../assets/css/mobile.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B6FE8'/><path d='M6 20l6-6 5 5 9-12' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"/>
+  <style>
+    .plans-hero{padding:var(--sp-24) 0 var(--sp-16);text-align:center;position:relative;overflow:hidden;}
+    .plans-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(27,111,232,0.12),transparent 70%)}
+    .compare-table{width:100%;border-collapse:collapse;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-xl);overflow:hidden}
+    .compare-table th,.compare-table td{padding:var(--sp-4) var(--sp-6);text-align:center;border-bottom:1px solid var(--border-subtle);font-size:var(--text-sm)}
+    .compare-table th{background:var(--bg-elevated);font-weight:700;color:var(--text-primary);font-size:var(--text-xs);letter-spacing:.06em;text-transform:uppercase}
+    .compare-table td:first-child{text-align:left;color:var(--text-secondary);font-weight:500}
+    .compare-table tr:last-child td{border-bottom:none}
+    .compare-table .yes{color:var(--success-500);font-weight:700}
+    .compare-table .no{color:var(--text-muted)}
+    .plan-elite{background:linear-gradient(135deg,rgba(139,92,246,0.08),var(--bg-surface));border-color:rgba(139,92,246,0.3)}
+    .plan-elite::before{background:linear-gradient(135deg,#8B5CF6,#1B6FE8)!important}
+  </style>
+</head>
+<body>
+<!-- NAV -->
+<div class="ticker-bar"><div class="ticker-inner"></div></div>
+<header class="navbar"><div class="container"><nav class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+  <ul class="nav-menu"><li><a href="plans.html" class="nav-link active">Plans</a></li><li><a href="markets.html" class="nav-link">Markets</a></li><li><a href="about.html" class="nav-link">About</a></li><li><a href="faq.html" class="nav-link">FAQ</a></li></ul>
+  <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost hide-mobile">Log In</a><a href="auth/signup.html" class="btn btn-primary">Get Started</a><button class="nav-toggle"><span></span><span></span><span></span></button></div>
+</nav></div></header>
+<nav class="mobile-nav"><div class="mobile-nav-header"><a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><button class="mobile-nav-close" style="font-size:24px;color:var(--text-muted);cursor:pointer;background:none;border:none">✕</button></div><div class="mobile-nav-links"><a href="plans.html" class="mobile-nav-link">Plans →</a><a href="markets.html" class="mobile-nav-link">Markets →</a><a href="about.html" class="mobile-nav-link">About →</a><a href="faq.html" class="mobile-nav-link">FAQ →</a></div><div class="mobile-nav-actions"><a href="auth/login.html" class="btn btn-outline w-full" style="justify-content:center">Log In</a><a href="auth/signup.html" class="btn btn-primary w-full" style="justify-content:center">Get Started</a></div></nav>
+
+<main>
+<!-- Hero -->
+<section class="plans-hero">
+  <div class="container" style="position:relative;z-index:1">
+    <div data-reveal>
+      <div class="section-eyebrow" style="justify-content:center">Investment Plans</div>
+      <h1 class="section-title" style="font-size:clamp(36px,5vw,64px);margin-bottom:var(--sp-4)">Four Tiers. One Goal.<br/><span class="text-gradient-blue">Maximum Returns.</span></h1>
+      <p class="section-sub" style="max-width:600px;margin-inline:auto">Every plan includes daily compound returns, principal protection, referral commissions, and 24/7 dashboard access. Choose the tier that matches your capital.</p>
+    </div>
+  </div>
+</section>
+
+<!-- All 4 Plans -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4);margin-bottom:var(--sp-16)" class="plans-four-grid">
+      <!-- Starter -->
+      <div class="plan-card" id="starter" data-reveal>
+        <div class="plan-icon" style="background:rgba(27,111,232,0.1)">🌱</div>
+        <div class="plan-name">Starter</div>
+        <div class="plan-roi"><div class="plan-roi-value text-gradient-blue">1.8%</div><div class="plan-roi-unit">/ day</div></div>
+        <div class="plan-duration">30 days · Principal returned</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>$100 – $999 min/max</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Daily profit payouts</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>3% referral bonus</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Email support</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(74,85,104,.2);color:var(--text-muted)">—</span>Account manager</div>
+        </div>
+        <a href="auth/signup.html" class="btn btn-outline w-full" style="justify-content:center">Choose Starter</a>
+        <div class="plan-range">Max return: ~54% / 30 days</div>
+      </div>
+      <!-- Growth -->
+      <div class="plan-card featured" id="growth" data-reveal data-delay="0.07">
+        <span class="plan-badge badge-blue">Popular</span>
+        <div class="plan-icon" style="background:rgba(27,111,232,0.15)">📈</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-roi"><div class="plan-roi-value" style="background:linear-gradient(135deg,var(--primary-400),var(--accent-500));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">2.8%</div><div class="plan-roi-unit">/ day</div></div>
+        <div class="plan-duration">60 days · Principal returned</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>$1,000 – $4,999</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Daily profit payouts</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>5% referral bonus</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Priority support</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(74,85,104,.2);color:var(--text-muted)">—</span>Account manager</div>
+        </div>
+        <a href="auth/signup.html" class="btn btn-primary w-full" style="justify-content:center">Choose Growth</a>
+        <div class="plan-range">Max return: ~168% / 60 days</div>
+      </div>
+      <!-- Premium -->
+      <div class="plan-card premium" id="premium" data-reveal data-delay="0.14">
+        <span class="plan-badge badge-gold">Best Value</span>
+        <div class="plan-icon" style="background:rgba(245,200,66,0.1)">💎</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-roi"><div class="plan-roi-value text-gradient-gold">4.2%</div><div class="plan-roi-unit">/ day</div></div>
+        <div class="plan-duration">90 days · Principal returned</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>$5,000 – $24,999</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Twice-daily payouts</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>7% referral bonus</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Priority support</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Dedicated manager</div>
+        </div>
+        <a href="auth/signup.html" class="btn btn-gold w-full" style="justify-content:center">Choose Premium</a>
+        <div class="plan-range">Max return: ~378% / 90 days</div>
+      </div>
+      <!-- Elite -->
+      <div class="plan-card plan-elite" id="elite" data-reveal data-delay="0.21">
+        <span class="plan-badge" style="background:rgba(139,92,246,0.15);color:#A78BFA;border:1px solid rgba(139,92,246,0.25)">Elite</span>
+        <div class="plan-icon" style="background:rgba(139,92,246,0.1)">👑</div>
+        <div class="plan-name">Elite</div>
+        <div class="plan-roi"><div class="plan-roi-value" style="background:linear-gradient(135deg,#A78BFA,#1B6FE8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">6.0%</div><div class="plan-roi-unit">/ day</div></div>
+        <div class="plan-duration">120 days · Principal returned</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>$25,000+</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>4x daily payouts</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>10% referral bonus</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>VIP concierge support</div>
+          <div class="plan-feature"><span class="check" style="background:rgba(34,197,94,.15);color:var(--success-500)">✓</span>Dedicated manager</div>
+        </div>
+        <a href="auth/signup.html" class="btn w-full" style="justify-content:center;background:linear-gradient(135deg,#8B5CF6,#1B6FE8);color:white">Choose Elite</a>
+        <div class="plan-range">Max return: ~720% / 120 days</div>
+      </div>
+    </div>
+    <style>.plans-four-grid{grid-template-columns:repeat(4,1fr)}@media(max-width:1023px){.plans-four-grid{grid-template-columns:1fr 1fr}}@media(max-width:767px){.plans-four-grid{grid-template-columns:1fr 1fr}}@media(max-width:479px){.plans-four-grid{grid-template-columns:1fr}}</style>
+
+    <!-- Comparison Table -->
+    <div data-reveal>
+      <h2 class="section-title" style="text-align:center;margin-bottom:var(--sp-8)">Full Feature Comparison</h2>
+      <div style="overflow-x:auto">
+        <table class="compare-table" aria-label="Plan comparison">
+          <thead>
+            <tr>
+              <th style="text-align:left">Feature</th>
+              <th>Starter</th><th>Growth</th><th>Premium</th><th>Elite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Daily ROI</td><td>1.8%</td><td>2.8%</td><td>4.2%</td><td>6.0%</td></tr>
+            <tr><td>Duration</td><td>30 days</td><td>60 days</td><td>90 days</td><td>120 days</td></tr>
+            <tr><td>Minimum Deposit</td><td>$100</td><td>$1,000</td><td>$5,000</td><td>$25,000</td></tr>
+            <tr><td>Maximum Deposit</td><td>$999</td><td>$4,999</td><td>$24,999</td><td>Unlimited</td></tr>
+            <tr><td>Payout Frequency</td><td>Daily</td><td>Daily</td><td>2× daily</td><td>4× daily</td></tr>
+            <tr><td>Principal Returned</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Referral Commission</td><td>3%</td><td>5%</td><td>7%</td><td>10%</td></tr>
+            <tr><td>Instant Withdrawals</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>24/7 Dashboard</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Priority Support</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Dedicated Manager</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>VIP Concierge</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Calculator -->
+<section class="section-sm" style="background:var(--bg-surface);border-block:1px solid var(--border-subtle)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--sp-8)" data-reveal>
+      <div class="section-eyebrow">Calculator</div>
+      <h2 class="section-title">Project Your Returns</h2>
+    </div>
+    <div class="calculator-wrap" data-reveal>
+      <div class="calc-header">
+        <div><div style="font-weight:700;color:var(--text-primary)">ROI Calculator</div><div style="font-size:var(--text-xs);color:var(--text-muted)">Based on selected plan daily rate</div></div>
+        <select id="calc-plan" class="filter-select"><option value="starter">Starter — 1.8%/day</option><option value="growth" selected>Growth — 2.8%/day</option><option value="premium">Premium — 4.2%/day</option><option value="elite">Elite — 6.0%/day</option></select>
+      </div>
+      <div class="calc-body">
+        <div class="calc-inputs">
+          <div><div class="range-label"><span style="font-size:var(--text-sm);color:var(--text-secondary);font-weight:600">Amount</span><span class="range-value" id="amount-display">$1,000</span></div><input type="range" id="calc-amount" min="100" max="50000" step="100" value="1000"/></div>
+          <div><div class="range-label"><span style="font-size:var(--text-sm);color:var(--text-secondary);font-weight:600">Duration</span><span class="range-value" id="days-display">60 days</span></div><input type="range" id="calc-days" min="30" max="120" step="30" value="60"/></div>
+        </div>
+        <div class="calc-result">
+          <div class="calc-result-label">Total Return</div>
+          <div class="calc-result-value text-gradient-blue" id="calc-result">$2,680</div>
+          <div class="calc-breakdown">
+            <div class="calc-row"><span>Principal</span><span id="calc-principal">$1,000</span></div>
+            <div class="calc-row"><span>Net Profit</span><span id="calc-profit" style="color:var(--success-500)">$1,680</span></div>
+            <div class="calc-row"><span>Total</span><span id="calc-total">$2,680</span></div>
+          </div>
+          <a href="auth/signup.html" class="btn btn-primary w-full" style="margin-top:var(--sp-4);justify-content:center">Start Earning →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section"><div class="container"><div class="cta-banner" data-reveal><div class="cta-banner-content"><h2>Start Your Investment Journey Today</h2><p>Sign up in 2 minutes. No experience required. Choose your plan and start earning daily.</p><a href="auth/signup.html" class="btn" style="background:white;color:var(--primary-600);font-weight:700;padding:14px 32px;border-radius:var(--r-lg)">Create Free Account</a></div></div></div></section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-grid"><div class="footer-brand"><a href="../index.html" class="nav-logo" style="margin-bottom:var(--sp-3);display:inline-flex"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><p>Institutional-grade investment strategies for every investor.</p></div><div class="footer-col"><h4>Plans</h4><div class="footer-links"><a href="plans.html" class="footer-link">Starter</a><a href="plans.html" class="footer-link">Growth</a><a href="plans.html" class="footer-link">Premium</a><a href="plans.html" class="footer-link">Elite</a></div></div><div class="footer-col"><h4>Company</h4><div class="footer-links"><a href="about.html" class="footer-link">About</a><a href="security.html" class="footer-link">Security</a><a href="contact.html" class="footer-link">Contact</a></div></div><div class="footer-col"><h4>Legal</h4><div class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></div></div></div></div><div class="footer-bottom"><p>© 2025 CenturyInvest Ltd. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></div></footer>
+<div class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

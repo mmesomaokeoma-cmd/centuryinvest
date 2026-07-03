@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Resources – CenturyInvest</title>
+<meta name="description" content="Free guides, tutorials, and tools to help you understand investing, risk management, and how CenturyInvest works."/>
+<link rel="stylesheet" href="../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../assets/css/nav.css"/>
+<link rel="stylesheet" href="../assets/css/home.css"/>
+  <link rel="stylesheet" href="../assets/css/mobile.css"/>
+<style>
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-6)}
+.res-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-xl);overflow:hidden;transition:all var(--transition-base)}
+.res-card:hover{border-color:var(--border-default);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.res-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.res-body{padding:var(--sp-6)}
+.res-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-500);margin-bottom:var(--sp-2)}
+.tool-row{display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-5);background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-lg)}
+@media(max-width:1023px){.res-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.res-grid{grid-template-columns:1fr}}
+@media(max-width:767px){.res-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ticker-bar"><div class="ticker-inner"></div></div>
+<header class="navbar"><div class="container"><nav class="navbar-inner">
+  <a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a>
+  <ul class="nav-menu"><li><a href="plans.html" class="nav-link">Plans</a></li><li><a href="markets.html" class="nav-link">Markets</a></li><li><a href="resources.html" class="nav-link active">Resources</a></li><li><a href="blog.html" class="nav-link">Blog</a></li><li><a href="faq.html" class="nav-link">FAQ</a></li></ul>
+  <div class="nav-actions"><a href="auth/login.html" class="btn btn-ghost hide-mobile">Log In</a><a href="auth/signup.html" class="btn btn-primary">Get Started</a><button class="nav-toggle"><span></span><span></span><span></span></button></div>
+</nav></div></header>
+<nav class="mobile-nav"><div class="mobile-nav-header"><a href="../index.html" class="nav-logo"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><button class="mobile-nav-close" style="font-size:24px;color:var(--text-muted);cursor:pointer;background:none;border:none">✕</button></div><div class="mobile-nav-links"><a href="plans.html" class="mobile-nav-link">Plans →</a><a href="markets.html" class="mobile-nav-link">Markets →</a><a href="resources.html" class="mobile-nav-link">Resources →</a><a href="blog.html" class="mobile-nav-link">Blog →</a><a href="faq.html" class="mobile-nav-link">FAQ →</a></div><div class="mobile-nav-actions"><a href="auth/login.html" class="btn btn-outline w-full" style="justify-content:center">Log In</a><a href="auth/signup.html" class="btn btn-primary w-full" style="justify-content:center">Get Started</a></div></nav>
+
+<main>
+<section class="section" style="padding-top:var(--sp-24);text-align:center">
+  <div class="container">
+    <div data-reveal>
+      <div class="section-eyebrow" style="justify-content:center">Learning Center</div>
+      <h1 class="section-title" style="font-size:clamp(36px,5vw,64px)">Master the Markets.<br/><span class="text-gradient-blue">Invest with Confidence.</span></h1>
+      <p class="section-sub" style="max-width:560px;margin-inline:auto">Free guides, calculators, and tutorials to help you make informed investment decisions — whether you're a first-time investor or a seasoned trader.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="res-grid" data-reveal>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(27,111,232,0.1)">📘</div>
+        <div class="res-body"><div class="res-tag">Beginner Guide</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">Investing 101: Getting Started</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Everything you need to know before making your first deposit.</p></div>
+      </a>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(0,212,170,0.1)">⚖️</div>
+        <div class="res-body"><div class="res-tag">Risk Management</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">Understanding Risk vs. Reward</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">How to choose the right plan tier for your risk tolerance.</p></div>
+      </a>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(245,200,66,0.1)">📊</div>
+        <div class="res-body"><div class="res-tag">Strategy</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">Diversification Across Plans</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Why splitting capital across multiple plans reduces volatility.</p></div>
+      </a>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(139,92,246,0.1)">🔐</div>
+        <div class="res-body"><div class="res-tag">Security</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">Securing Your Account</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">2FA setup, password hygiene, and recognizing phishing attempts.</p></div>
+      </a>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(34,197,94,0.1)">🪙</div>
+        <div class="res-body"><div class="res-tag">Crypto Basics</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">Depositing with Cryptocurrency</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">A step-by-step guide to funding your account with BTC, ETH, or USDT.</p></div>
+      </a>
+      <a href="blog.html" class="res-card" style="text-decoration:none">
+        <div class="res-thumb" style="background:rgba(239,68,68,0.1)">🧾</div>
+        <div class="res-body"><div class="res-tag">Compliance</div><h3 style="font-size:var(--text-lg);font-weight:700;color:var(--text-primary);margin-bottom:var(--sp-2)">KYC: Why We Verify Identity</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Understanding our verification process and regulatory obligations.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg-surface);border-block:1px solid var(--border-subtle)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:var(--sp-10)" data-reveal>
+      <div class="section-eyebrow" style="justify-content:center">Tools</div>
+      <h2 class="section-title">Free Investment Tools</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-4);max-width:760px;margin-inline:auto" data-reveal>
+      <div class="tool-row">
+        <div style="font-size:32px">🧮</div>
+        <div style="flex:1"><div style="font-weight:700;color:var(--text-primary)">ROI Calculator</div><div style="font-size:var(--text-sm);color:var(--text-secondary)">Project your returns across any plan and duration.</div></div>
+        <a href="plans.html#calc-heading" class="btn btn-outline btn-sm">Open →</a>
+      </div>
+      <div class="tool-row">
+        <div style="font-size:32px">📈</div>
+        <div style="flex:1"><div style="font-weight:700;color:var(--text-primary)">Live Market Tracker</div><div style="font-size:var(--text-sm);color:var(--text-secondary)">Real-time prices across crypto, equities, and forex.</div></div>
+        <a href="markets.html" class="btn btn-outline btn-sm">Open →</a>
+      </div>
+      <div class="tool-row">
+        <div style="font-size:32px">📋</div>
+        <div style="flex:1"><div style="font-weight:700;color:var(--text-primary)">Plan Comparison Table</div><div style="font-size:var(--text-sm);color:var(--text-secondary)">Compare all four investment tiers side by side.</div></div>
+        <a href="plans.html" class="btn btn-outline btn-sm">Open →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section"><div class="container"><div class="cta-banner" data-reveal><div class="cta-banner-content"><h2>Put Your Knowledge to Work</h2><p>You've got the tools — now start building your portfolio.</p><a href="auth/signup.html" class="btn" style="background:white;color:var(--primary-600);font-weight:700;padding:14px 32px;border-radius:var(--r-lg)">Create Free Account</a></div></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-main"><div class="footer-grid">
+<div class="footer-brand"><a href="../index.html" class="nav-logo" style="margin-bottom:var(--sp-3);display:inline-flex"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><p>Institutional-grade investment strategies for every investor.</p></div>
+<div class="footer-col"><h4>Invest</h4><div class="footer-links"><a href="plans.html" class="footer-link">Investment Plans</a><a href="markets.html" class="footer-link">Markets</a></div></div>
+<div class="footer-col"><h4>Company</h4><div class="footer-links"><a href="about.html" class="footer-link">About</a><a href="careers.html" class="footer-link">Careers</a><a href="contact.html" class="footer-link">Contact</a></div></div>
+<div class="footer-col"><h4>Resources</h4><div class="footer-links"><a href="resources.html" class="footer-link">Learning Center</a><a href="blog.html" class="footer-link">Blog</a><a href="faq.html" class="footer-link">FAQ</a></div></div>
+<div class="footer-col"><h4>Legal</h4><div class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></div></div>
+</div></div><div class="footer-bottom"><p>© 2025 CenturyInvest Ltd. All rights reserved.</p><div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div></div></footer>
+<div class="toast-container"></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

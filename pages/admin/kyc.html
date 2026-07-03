@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KYC Review – Admin – CenturyInvest</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css"/>
+<link rel="stylesheet" href="../../assets/css/dashboard.css"/>
+<link rel="stylesheet" href="../../assets/css/admin.css"/>
+  <link rel="stylesheet" href="../../assets/css/mobile.css"/>
+</head>
+<body>
+<div class="dash-layout">
+  <aside class="sidebar admin-sidebar">
+    <div class="sidebar-header" style="display:flex;align-items:center;gap:var(--sp-2)"><a href="../../index.html" class="nav-logo" style="text-decoration:none"><div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M3 12l4-4 4 4 4-8 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20h18" stroke-linecap="round"/></svg></div><span class="logo-text">Century<span>Invest</span></span></a><span class="admin-badge">Admin</span></div>
+    <nav class="sidebar-nav">
+      <p class="sidebar-section">Overview</p>
+      <a href="overview.html" class="sidebar-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="reports.html"  class="sidebar-link"><span class="icon">📈</span> Reports</a>
+      <p class="sidebar-section">Management</p>
+      <a href="users.html"       class="sidebar-link"><span class="icon">👥</span> Users</a>
+      <a href="plans.html"       class="sidebar-link"><span class="icon">💼</span> Plans</a>
+      <a href="deposits.html"    class="sidebar-link"><span class="icon">💳</span> Deposits <span class="sidebar-badge">12</span></a>
+      <a href="withdrawals.html" class="sidebar-link"><span class="icon">🏦</span> Withdrawals <span class="sidebar-badge">7</span></a>
+      <a href="kyc.html"         class="sidebar-link active"><span class="icon">🪪</span> KYC Review <span class="sidebar-badge">5</span></a>
+      <p class="sidebar-section">Content</p>
+      <a href="cms.html"    class="sidebar-link"><span class="icon">🖋️</span> Blog CMS</a>
+      <a href="support.html" class="sidebar-link"><span class="icon">💬</span> Support <span class="sidebar-badge">9</span></a>
+      <p class="sidebar-section">System</p>
+      <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../auth/login.html" class="sidebar-user"><div class="user-avatar" style="background:linear-gradient(135deg,#EF4444,#F59E0B)">AD</div><div><div class="user-name">Admin User</div><div class="user-email">admin@centuryinvest.com</div></div></a></div>
+  </aside>
+
+  <div class="dash-main">
+    <div class="dash-topbar">
+      <div style="display:flex;align-items:center;gap:var(--sp-3)"><button class="topbar-icon-btn" data-sidebar-toggle>☰</button><div class="topbar-search"><span style="color:var(--text-muted)">🔍</span><input type="search" placeholder="Search by name…"/></div></div>
+      <div class="topbar-actions"><a href="settings.html" class="topbar-icon-btn">⚙️</a></div>
+    </div>
+
+    <div class="dash-content">
+      <h1 class="dash-page-title">KYC Verification Queue</h1>
+      <p class="dash-page-sub">5 submissions awaiting review · Avg. review time 4h</p>
+
+      <div class="table-card" style="margin-top:var(--sp-6)">
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>User</th><th>Document Type</th><th>Country</th><th>Submitted</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#8B5CF6,#1B6FE8)">TW</div><span>Tom Walsh</span></div></td><td>Passport</td><td>United Kingdom</td><td style="font-size:var(--text-xs);color:var(--text-muted)">3h ago</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('kycModal')">Review</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px">PL</div><span>Pierre Lefevre</span></div></td><td>National ID</td><td>France</td><td style="font-size:var(--text-xs);color:var(--text-muted)">5h ago</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('kycModal')">Review</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#F5C842,#E8834A)">AY</div><span>Aisha Yusuf</span></div></td><td>Driver's License</td><td>Nigeria</td><td style="font-size:var(--text-xs);color:var(--text-muted)">7h ago</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('kycModal')">Review</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px;background:linear-gradient(135deg,#00D4AA,#1B6FE8)">MS</div><span>Min-jun Seo</span></div></td><td>Passport</td><td>South Korea</td><td style="font-size:var(--text-xs);color:var(--text-muted)">9h ago</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('kycModal')">Review</button></td></tr>
+              <tr><td><div class="tx-type"><div class="user-avatar" style="width:28px;height:28px;font-size:11px">CA</div><span>Carlos Alvarez</span></div></td><td>National ID</td><td>Mexico</td><td style="font-size:var(--text-xs);color:var(--text-muted)">12h ago</td><td><span class="status-pill pending">Pending</span></td><td><button class="btn btn-ghost btn-sm" onclick="openModal('kycModal')">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="kycModal">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">KYC Review — Tom Walsh</span><span class="modal-close" onclick="closeModal('kycModal')">✕</span></div>
+    <div class="modal-body">
+      <div class="kyc-doc-preview"><div class="kyc-doc-icon">🛂</div><div style="font-weight:600;color:var(--text-primary)">passport_scan_front.jpg</div><div style="font-size:var(--text-xs);color:var(--text-muted);margin-top:4px">Uploaded 3 hours ago · 2.1 MB</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-6)">
+        <div><div class="form-label">Full Name</div><div style="font-weight:600;color:var(--text-primary)">Thomas James Walsh</div></div>
+        <div><div class="form-label">Date of Birth</div><div style="font-weight:600;color:var(--text-primary)">March 12, 1991</div></div>
+        <div><div class="form-label">Document Number</div><div style="font-weight:600;color:var(--text-primary);font-family:monospace">GB7729104</div></div>
+        <div><div class="form-label">Expiry Date</div><div style="font-weight:600;color:var(--text-primary)">Aug 2029</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="form-group"><label class="form-label">Review Notes (optional)</label><textarea class="form-input" rows="3" placeholder="Add any notes about this verification…"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="reject-btn" style="padding:11px 20px;border-radius:var(--r-md)" onclick="closeModal('kycModal');showToast({message:'KYC rejected',type:'error'})">Reject</button>
+      <button class="btn btn-primary" onclick="closeModal('kycModal');showToast({message:'KYC approved — user verified',type:'success'})">Approve Verification</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>
